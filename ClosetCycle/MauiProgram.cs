@@ -28,6 +28,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
 
             builder.Services.AddSingleton<RegisterViewModel>();
+            builder.Services.AddSingleton<LoginViewModel>();
 
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
