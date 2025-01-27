@@ -1,4 +1,13 @@
-﻿using ClosetCycle.Repository.Interfaces.Authentication;
+﻿
+
+
+
+
+
+
+
+using ClosetCycle.Repository.Interfaces.Authentication;
+using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections.Generic;
@@ -53,7 +62,19 @@ namespace ClosetCycle.ViewModels.Authentication
 
         private async Task NavigateToRegisterAsync()
         {
-            await Shell.Current.GoToAsync("RegisterPage");
+            await Shell.Current.GoToAsync($"///{nameof(RegisterPage)}");
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+

@@ -45,7 +45,7 @@
             VerticalOptions="EndAndExpand">
 
             <Label Text="Not a member?" />
-            <Label Text="Register now">
+            <Label FontAttributes="Bold" Text="Register now">
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding NavigateToRegisterCommand}" />
                 </Label.GestureRecognizers>

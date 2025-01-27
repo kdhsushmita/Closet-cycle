@@ -54,7 +54,7 @@
 
                 <Label Text="Already have an account?" />
 
-                <Label Text="Sign In">
+                <Label FontAttributes="Bold" Text="Sign In">
                     <Label.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding NavigateToLoginCommand}" />
                     </Label.GestureRecognizers>
