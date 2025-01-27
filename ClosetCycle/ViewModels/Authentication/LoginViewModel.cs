@@ -1,0 +1,59 @@
+﻿using ClosetCycle.Repository.Interfaces.Authentication;
+using CommunityToolkit.Mvvm.ComponentModel;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Input;
+
+namespace ClosetCycle.ViewModels.Authentication
+{
+    public partial class LoginViewModel : ObservableObject
+    {
+        private readonly IUserRepository _UserRepository;
+
+        [ObservableProperty]
+        private string _Username;
+
+        [ObservableProperty]
+        private string _Password;
+
+        public Command LoginCommand { get; }
+        public ICommand NavigateToRegisterCommand { get; }
+
+        public LoginViewModel(IUserRepository userRepository)
+        {
+            _UserRepository = userRepository;
+            LoginCommand = new Command(async () => await LoginAsync());
+            NavigateToRegisterCommand = new Command(async () => await NavigateToRegisterAsync());
+        }
+
+        private async Task LoginAsync()
+        {
+            var user = await _UserRepository.GetUserAsync(Username);
+
+            if (user != null && user.Password == Password)
+            {
+
+                if (user.Role == "Buyer")
+                {
+                    await Shell.Current.GoToAsync("HomePage");
+                }
+                else if (user.Role == "Seller")
+                {
+                    await Shell.Current.GoToAsync("Dashboard");
+                }
+            }
+            else
+            {
+                await Shell.Current.DisplayAlert("Error", "Invalid credentials.", "OK");
+            }
+        }
+
+        private async Task NavigateToRegisterAsync()
+        {
+            await Shell.Current.GoToAsync("RegisterPage");
+        }
+    }
+}

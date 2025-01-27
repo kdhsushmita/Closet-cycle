@@ -3,13 +3,11 @@
     x:Class="ClosetCycle.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ClosetCycle"
-    Shell.FlyoutBehavior="Disabled"
-    Title="ClosetCycle">
+    xmlns:shared="clr-namespace:ClosetCycle.Views.Shared"
+    Title="ClosetCycle"
+    Shell.FlyoutBehavior="Disabled">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <ShellContent ContentTemplate="{DataTemplate shared:RegisterPage}" Route="RegisterPage" />
 
+    <ShellContent ContentTemplate="{DataTemplate shared:LoginPage}" Route="LoginPage" />
 </Shell>
