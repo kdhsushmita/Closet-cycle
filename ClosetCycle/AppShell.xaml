@@ -3,11 +3,33 @@
     x:Class="ClosetCycle.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:buyer="clr-namespace:ClosetCycle.Views.Buyer"
+    xmlns:seller="clr-namespace:ClosetCycle.Views.Seller"
     xmlns:shared="clr-namespace:ClosetCycle.Views.Shared"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     Title="ClosetCycle"
     Shell.FlyoutBehavior="Disabled">
+
+    <Shell.Behaviors>
+        <toolkit:StatusBarBehavior StatusBarColor="{StaticResource Primary}" />
+    </Shell.Behaviors>
 
     <ShellContent ContentTemplate="{DataTemplate shared:RegisterPage}" Route="RegisterPage" />
 
     <ShellContent ContentTemplate="{DataTemplate shared:LoginPage}" Route="LoginPage" />
+
+    <TabBar>
+        <Tab Title="Home" Icon="homeicon">
+            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+        </Tab>
+        <Tab Title="Cart" Icon="shoppingcart">
+            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+        </Tab>
+        <Tab Title="Favorites" Icon="wishlist">
+            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+        </Tab>
+        <Tab Title="Profile" Icon="user">
+            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+        </Tab>
+    </TabBar>
 </Shell>
