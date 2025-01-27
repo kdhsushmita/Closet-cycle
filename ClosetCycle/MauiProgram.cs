@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using CommunityToolkit.Maui;
+using ClosetCycle.Data;
 
 namespace ClosetCycle
 {
@@ -16,6 +17,8 @@ namespace ClosetCycle
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<DbConfig>();
+
             return builder.Build();
         }
     }
