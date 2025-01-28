@@ -1,4 +1,5 @@
 ﻿using ClosetCycle.Models.Authentication;
+using ClosetCycle.Models.ProductModel;
 using SQLite;
 using System;
 using System.Collections.Generic;
@@ -38,6 +39,7 @@ namespace ClosetCycle.Data
         public async Task InitializeDatabaseAsync()
         {
             await _Connection.CreateTableAsync<User>();
+            await _Connection.CreateTableAsync<Product>();
         }
     }
 }

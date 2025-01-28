@@ -7,6 +7,9 @@ using ClosetCycle.ViewModels.Authentication;
 using ClosetCycle.Views.Shared;
 using ClosetCycle.Views.Seller;
 using ClosetCycle.Views.Buyer;
+using ClosetCycle.ViewModels.Seller;
+using ClosetCycle.Repository.Implementations.ProductImplementation;
+using ClosetCycle.Repository.Interfaces.ProductInterface;
 
 namespace ClosetCycle
 {
@@ -26,13 +29,16 @@ namespace ClosetCycle
             builder.Services.AddSingleton<DbConfig>();
 
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
+            builder.Services.AddSingleton<IProductRepository, ProductRepository>();
 
+            //view model
             builder.Services.AddSingleton<RegisterViewModel>();
             builder.Services.AddSingleton<LoginViewModel>();
+            builder.Services.AddSingleton<DashboardViewModel>();
 
+            //views
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
-
             builder.Services.AddTransient<Dashboard>();
             builder.Services.AddTransient<HomePage>();
 

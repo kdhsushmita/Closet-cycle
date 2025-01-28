@@ -1,0 +1,16 @@
+﻿using ClosetCycle.Models.ProductModel;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ClosetCycle.Repository.Implementations.ProductImplementation
+{
+    public interface IProductRepository
+    {
+        Task<int> AddProduct(Product product);
+        Task<ObservableCollection<Product>> GetAllProductsAsync();
+    }
+}
