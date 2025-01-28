@@ -29,7 +29,7 @@
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
         </Tab>
         <Tab Title="Profile" Icon="user">
-            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+            <ShellContent ContentTemplate="{DataTemplate buyer:ProfilePage}" Route="ProfilePage" />
         </Tab>
     </TabBar>
 </Shell>

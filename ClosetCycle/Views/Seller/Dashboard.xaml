@@ -13,10 +13,17 @@
             RowSpacing="20">
 
             <Button
+                Margin="20"
+                Clicked="OnLogoutClicked"
+                HorizontalOptions="Center"
+                Text="Logout"
+                VerticalOptions="End" />
+
+            <Button
                 Grid.Row="0"
                 BackgroundColor="#3D8B3D"
                 Command="{Binding ViewOrdersCommand}"
-                HorizontalOptions="EndAndExpand"
+                HorizontalOptions="End"
                 Text="View Orders" />
 
             <Frame
