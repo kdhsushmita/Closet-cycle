@@ -27,5 +27,22 @@ namespace ClosetCycle.Repository.Implementations.Authentication
         {
             return await _Connection.Table<User>().FirstOrDefaultAsync(u => u.Username == username);
         }
+        public async Task<User> GetUserByIdAsync(int userId)
+        {
+            var user = await _Connection.Table<User>().FirstOrDefaultAsync(u => u.Id == userId);
+            return user;
+        }
+        public async Task<User> GetLoggedInUserAsync()
+        {
+            var loggedInUser = await _Connection.Table<User>().FirstOrDefaultAsync(u => u.IsLoggedIn);
+            return loggedInUser;
+        }
+
+        public async Task<bool> UpdateUserAsync(User user)
+        {
+            var result = await _Connection.UpdateAsync(user);
+            return result > 0;
+        }
+
     }
 }

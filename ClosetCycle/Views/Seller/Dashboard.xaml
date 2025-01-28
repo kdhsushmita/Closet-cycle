@@ -6,13 +6,21 @@
     Title="Add Product">
 
     <ScrollView>
+
         <Grid
             Margin="20,30,20,40"
             RowDefinitions="Auto,Auto,Auto"
             RowSpacing="20">
 
-            <Frame
+            <Button
                 Grid.Row="0"
+                BackgroundColor="#3D8B3D"
+                Command="{Binding ViewOrdersCommand}"
+                HorizontalOptions="EndAndExpand"
+                Text="View Orders" />
+
+            <Frame
+                Grid.Row="1"
                 Padding="15"
                 BackgroundColor="White">
 
@@ -91,7 +99,7 @@
             </Frame>
 
             <Button
-                Grid.Row="1"
+                Grid.Row="2"
                 BackgroundColor="#B82D55"
                 Command="{Binding AddProductCommand}"
                 Text="Add Product" />

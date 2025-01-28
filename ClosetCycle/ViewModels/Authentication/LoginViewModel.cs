@@ -1,11 +1,4 @@
-﻿
-
-
-
-
-
-
-
+﻿using ClosetCycle.Models.Authentication;
 using ClosetCycle.Repository.Interfaces.Authentication;
 using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -44,10 +37,21 @@ namespace ClosetCycle.ViewModels.Authentication
 
             if (user != null && user.Password == Password)
             {
+                //checking if there is any loggedin user
+                var loggedInUser = await _UserRepository.GetLoggedInUserAsync();
+
+                if (loggedInUser != null)  //if yes log him out
+                {
+                    loggedInUser.IsLoggedIn = false;
+                    await _UserRepository.UpdateUserAsync(loggedInUser);  //update user's loggedin status
+                }
+
+                user.IsLoggedIn = true;
+                await _UserRepository.UpdateUserAsync(user);
 
                 if (user.Role == "Buyer")
                 {
-                    await Shell.Current.GoToAsync("HomePage");
+                    await Shell.Current.GoToAsync("//HomePage");
                 }
                 else if (user.Role == "Seller")
                 {
@@ -59,6 +63,7 @@ namespace ClosetCycle.ViewModels.Authentication
                 await Shell.Current.DisplayAlert("Error", "Invalid credentials.", "OK");
             }
         }
+
 
         private async Task NavigateToRegisterAsync()
         {
