@@ -11,5 +11,9 @@ namespace ClosetCycle.Repository.Interfaces.Authentication
     {
         Task<bool> AddUserAsync(User user);
         Task<User> GetUserAsync(string username);
+        Task<User> GetUserByIdAsync(int userId);
+        Task<User> GetLoggedInUserAsync();
+        Task<bool> UpdateUserAsync(User user);
+        
     }
 }

@@ -41,5 +41,10 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
             return new ObservableCollection<Product>(products);
         }
 
+        public async Task<Product> GetProductByIdAsync(int productId)
+        {
+            var product = await _Connection.Table<Product>().FirstOrDefaultAsync(p => p.ProductId == productId);
+            return product;
+        }
     }
 }

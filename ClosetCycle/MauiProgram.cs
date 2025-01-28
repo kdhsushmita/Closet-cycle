@@ -10,6 +10,9 @@ using ClosetCycle.Views.Buyer;
 using ClosetCycle.ViewModels.Seller;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.ProductInterface;
+using ClosetCycle.ViewModels.Buyer.HomePage;
+using ClosetCycle.Repository.Implementations.OrderImplementation;
+using ClosetCycle.Repository.Interfaces.OrderInterface;
 
 namespace ClosetCycle
 {
@@ -30,17 +33,21 @@ namespace ClosetCycle
 
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
             builder.Services.AddSingleton<IProductRepository, ProductRepository>();
+            builder.Services.AddSingleton<IOrderRepository, OrderRepository>();
 
             //view model
             builder.Services.AddSingleton<RegisterViewModel>();
             builder.Services.AddSingleton<LoginViewModel>();
             builder.Services.AddSingleton<DashboardViewModel>();
+            builder.Services.AddSingleton<HomePageViewModel>();
 
             //views
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<Dashboard>();
             builder.Services.AddTransient<HomePage>();
+
+
 
             return builder.Build();
         }
