@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ClosetCycle.Views.Buyer.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ProfilePage">
+    <VerticalStackLayout>
+        <Button
+            Margin="20"
+            Clicked="OnLogoutClicked"
+            HorizontalOptions="Center"
+            Text="Logout"
+            VerticalOptions="End" />
+    </VerticalStackLayout>
+</ContentPage>
