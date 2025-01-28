@@ -1,12 +1,4 @@
-﻿
-
-
-
-
-
-
-
-using ClosetCycle.Repository.Interfaces.Authentication;
+﻿using ClosetCycle.Repository.Interfaces.Authentication;
 using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System;
@@ -47,7 +39,7 @@ namespace ClosetCycle.ViewModels.Authentication
 
                 if (user.Role == "Buyer")
                 {
-                    await Shell.Current.GoToAsync("HomePage");
+                    await Shell.Current.GoToAsync("//HomePage");
                 }
                 else if (user.Role == "Seller")
                 {

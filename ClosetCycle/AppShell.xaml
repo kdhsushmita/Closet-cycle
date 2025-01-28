@@ -20,7 +20,7 @@
 
     <TabBar>
         <Tab Title="Home" Icon="homeicon">
-            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" Route="HomePage" />
         </Tab>
         <Tab Title="Cart" Icon="shoppingcart">
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
