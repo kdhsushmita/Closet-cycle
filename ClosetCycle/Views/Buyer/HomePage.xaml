@@ -6,67 +6,121 @@
     xmlns:viewModel="clr-namespace:ClosetCycle.ViewModels.Buyer.HomePage"
     BackgroundColor="#F5F5F5">
 
-    <Grid
-        Margin="20"
-        RowDefinitions="Auto,Auto,Auto,3*,Auto,4*"
-        RowSpacing="20">
+    <ScrollView>
+        <Grid
+            Margin="20"
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+            RowSpacing="20">
 
-        <VerticalStackLayout Grid.Row="0" Spacing="5">
-            <Label FontSize="Large" Text="Hi Sush" />
-            <Label FontSize="Subtitle" Text="Pre-Loved goods, perfectly goods." />
-        </VerticalStackLayout>
+            <VerticalStackLayout Grid.Row="0" Spacing="5">
+                <Label FontSize="Large" Text="{Binding Name}" />
+                <Label FontSize="Subtitle" Text="Pre-Loved goods, perfectly yours." />
+            </VerticalStackLayout>
 
-        <Label
-            Grid.Row="1"
-            FontSize="Large"
-            Text="Categories" />
+            <Label
+                Grid.Row="1"
+                FontSize="Large"
+                Text="Categories" />
 
-        <CollectionView Grid.Row="2" />
+            <CollectionView
+                Grid.Row="2"
+                ItemsSource="{Binding Categories}"
+                SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="25" Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
 
-        <CollectionView Grid.Row="3" />
-
-        <Label
-            Grid.Row="4"
-            FontSize="Large"
-            Text="Trending"
-            VerticalOptions="Center" />
-
-        <CollectionView
-            Grid.Row="5"
-            ItemsSource="{Binding Products}"
-            SelectionMode="None">
-
-            <CollectionView.ItemsLayout>
-                <LinearItemsLayout ItemSpacing="10" Orientation="Horizontal" />
-            </CollectionView.ItemsLayout>
-
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-
-                    <Border
-                        Padding="10"
-                        StrokeShape="RoundRectangle 10,10,10,10"
-                        VerticalOptions="Start">
-
-                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="5">
-
-                            <Border StrokeShape="RoundRectangle 10,10,10,10" VerticalOptions="Start">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+                            <Border StrokeShape="RoundRectangle 10">
                                 <Image
                                     Aspect="AspectFill"
-                                    HeightRequest="140"
-                                    Source="{Binding ImagePath}"
-                                    WidthRequest="140" />
+                                    HeightRequest="80"
+                                    Source="{Binding CategoryImagePath}"
+                                    WidthRequest="80" />
                             </Border>
-
                             <Label
-                                Grid.Row="1"
-                                FontAttributes="Bold"
-                                Text="{Binding Name}" />
+                                FontSize="Small"
+                                HorizontalOptions="Center"
+                                Text="{Binding CategoryName}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
-                            <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:C}'}" />
+            <CollectionView
+                Grid.Row="3"
+                ItemsSource="{Binding LeastExpensiveProducts}"
+                SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="10" Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 10,10,10,10">
+                            <Grid>
+                                <Image
+                                    Aspect="Fill"
+                                    HeightRequest="170"
+                                    Source="{Binding ImagePath}"
+                                    WidthRequest="320" />
+
+                                <Label
+                                    Padding="10,5"
+                                    BackgroundColor="#80000000"
+                                    FontSize="18"
+                                    HorizontalOptions="FillAndExpand"
+                                    Text="{Binding Name}"
+                                    TextColor="White"
+                                    VerticalOptions="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label
+                Grid.Row="4"
+                FontSize="Large"
+                Text="Trending" />
+
+            <CollectionView
+                Grid.Row="5"
+                ItemsSource="{Binding FilteredProducts}"
+                SelectionMode="None">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout ItemSpacing="10" Orientation="Horizontal" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border
+                            Padding="10"
+                            StrokeShape="RoundRectangle 10,10,10,10"
+                            VerticalOptions="Start">
+
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="5">
+
+                                <Border StrokeShape="RoundRectangle 10,10,10,10" VerticalOptions="Start">
+                                    <Image
+                                        Aspect="AspectFill"
+                                        HeightRequest="140"
+                                        Source="{Binding ImagePath}"
+                                        WidthRequest="140" />
+                                </Border>
+
+                                <Label
+                                    Grid.Row="1"
+                                    FontAttributes="Bold"
+                                    Text="{Binding Name}" />
+
+                                <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:C}'}" />
 
 
-                            <Frame
+                                <!--  <Frame
                                 Grid.Row="3"
                                 Padding="0"
                                 BackgroundColor="White"
@@ -80,14 +134,14 @@
                                     CornerRadius="5"
                                     Text="Order"
                                     TextColor="#FD3E75" />
-                            </Frame>
+                            </Frame>-->
 
 
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </Grid>
-
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </ScrollView>
 </ContentPage>

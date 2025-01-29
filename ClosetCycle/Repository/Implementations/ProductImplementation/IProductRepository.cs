@@ -13,6 +13,8 @@ namespace ClosetCycle.Repository.Implementations.ProductImplementation
         Task<int> AddProduct(Product product);
         Task<ObservableCollection<Product>> GetAllProductsAsync();
         Task<Product> GetProductByIdAsync(int productId);
+        Task<ObservableCollection<string>> GetAllCategoriesAsync();
+        Task<ObservableCollection<Product>> GetThreeLeastExpensiveProductsAsync();
     }
 
 }

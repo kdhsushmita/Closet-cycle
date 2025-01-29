@@ -5,6 +5,7 @@ using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Nest;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -22,26 +23,63 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
 
         public ObservableCollection<Product> Products { get; set; } = new ObservableCollection<Product>();
         public ObservableCollection<Order> Orders { get; } = new ObservableCollection<Order>();
+        public ObservableCollection<CategoryModel> Categories { get; set; } = new ObservableCollection<CategoryModel>();
+        public ObservableCollection<Product> LeastExpensiveProducts { get; set; } = new ObservableCollection<Product>();
+        
+        private readonly Dictionary<string, string> _categoryImages = new Dictionary<string, string>
+        {
+            { "Activewear", "product1.svg" },
+            { "Skirts", "skirts.jfif" },
+            { "Bags", "product1.svg" },
+            { "Accessories", "product1.svg" },
+            { "Dresses", "dress.PNG" },
+            { "Tops", "top.PNG" },
+            { "Jeans", "product1.svg" },
+            { "Shorts", "shorts" },
+            { "Jackets", "product1.svg" },
+            { "Sweaters", "cardigan" }
+        };
+
+        [ObservableProperty]
+        private string name;
+
+        [ObservableProperty]
+        private string _productCondition;
+
+        public ObservableCollection<Product> FilteredProducts { get; set; } = new ObservableCollection<Product>();
+
 
         public HomePageViewModel(IOrderRepository orderRepository, IProductRepository productRepository, IUserRepository userRepository)
         {
             _OrderRepository = orderRepository;
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
+            ProductCondition = "New";
+
+            LoadUserData();
+            
         }
 
         public async Task LoadProductsAsync()
         {
             try
             {
-                var productsFromDb = await _ProductRepository.GetAllProductsAsync(); 
-                
+                var productsFromDb = await _ProductRepository.GetAllProductsAsync();
+
                 Products.Clear();
 
                 foreach (var product in productsFromDb)
                 {
-                    Products.Add(product); 
+                    Products.Add(product);
                 }
+
+                var cheapproducts = await _ProductRepository.GetThreeLeastExpensiveProductsAsync();
+                LeastExpensiveProducts.Clear();
+                foreach (var product in cheapproducts)
+                {
+                    LeastExpensiveProducts.Add(product);
+                }
+
             }
             catch (Exception ex)
             {
@@ -49,6 +87,67 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             }
         }
 
+        private async void LoadUserData()
+        {
+            try
+            {
+                var user = await _UserRepository.GetLoggedInUserAsync();
+                if (user != null)
+                {
+                    Name = $"Hi {user.Name}";
+                }
+                else
+                {
+                    Name = "Hi Guest";
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading user data: {ex.Message}");
+                Name = "Hi Guest";
+            }
+        }
+
+        public async Task FetchFilteredProductsAsync()
+        {
+            var allProducts = await _ProductRepository.GetAllProductsAsync();
+            var filteredProducts = allProducts.Where(p => p.Condition == ProductCondition).ToList();
+
+            FilteredProducts.Clear();
+
+            foreach (var product in filteredProducts)
+            {
+                FilteredProducts.Add(product);  // Update the collection
+            }
+        }
+        public async Task LoadCategoriesAsync()
+        {
+            try
+            {
+                var productsFromDb = await _ProductRepository.GetAllProductsAsync();
+
+                var uniqueCategories = productsFromDb
+                    .Select(p => p.Category)
+                    .Distinct()
+                    .Where(c => !string.IsNullOrEmpty(c));
+
+                Categories.Clear();
+
+                foreach (var category in uniqueCategories)
+                {
+                    Categories.Add(new CategoryModel
+                    {
+                        CategoryName = category,
+                        CategoryImagePath = _categoryImages.ContainsKey(category) ? _categoryImages[category] : "product2.svg"
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading categories: {ex.Message}");
+            }
+        }
+       
         [RelayCommand]
         async Task PlaceOrder(object tappedList)
         {
@@ -112,3 +211,5 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         }
     }
 }
+
+

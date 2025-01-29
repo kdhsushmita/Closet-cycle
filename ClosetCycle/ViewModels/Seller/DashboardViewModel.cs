@@ -75,7 +75,7 @@ namespace ClosetCycle.ViewModels.Seller
                 var newProduct = new Product
                 {
                     Name = Name,
-                    //Condition = Condition,
+                    Condition = Condition,
                     Brand = Brand,
                     Price = Price,
                     Description = Description,
@@ -98,7 +98,7 @@ namespace ClosetCycle.ViewModels.Seller
 
                     Name = string.Empty;
                     brand = string.Empty;
-                   // Condition = string.Empty;
+                    Condition = string.Empty;
                     Price = 0;
                     Description = string.Empty;
                     Category = string.Empty;

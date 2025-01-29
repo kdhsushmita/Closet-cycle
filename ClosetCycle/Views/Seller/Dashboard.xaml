@@ -68,8 +68,16 @@
                         </Picker.Items>
                     </Picker>
 
-                    <!--   <Label Text="Condition" />
-                    <StackLayout>
+                    <Label Text="Condition" />
+                    <Picker Title="Select a condition" SelectedItem="{Binding Condition}">
+                        <Picker.Items>
+                            <x:String>New</x:String>
+                            <x:String>Used</x:String>
+                            <x:String>Refurbished</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <!--   <StackLayout>
                         <RadioButton
                             Content="New"
                             GroupName="Condition"
