@@ -26,6 +26,12 @@ namespace ClosetCycle
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             }).UseMauiCommunityToolkit();
+
+            builder.ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("PlayfairDisplay-Regular.ttf", "Pl");
+            });
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

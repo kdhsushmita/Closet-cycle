@@ -46,5 +46,21 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
             var product = await _Connection.Table<Product>().FirstOrDefaultAsync(p => p.ProductId == productId);
             return product;
         }
+
+        public async Task<ObservableCollection<string>> GetAllCategoriesAsync()
+        {
+            var products = await _Connection.Table<Product>().ToListAsync(); 
+            var categories = products.Select(p => p.Category).Distinct().ToList(); // LINQ on in-memory list
+            return new ObservableCollection<string>(categories);
+        }
+
+        public async Task<ObservableCollection<Product>> GetThreeLeastExpensiveProductsAsync()
+        {
+                var products = await _Connection.Table<Product>()
+                                                .OrderBy(p => p.Price)
+                                                .Take(3)
+                                                .ToListAsync();
+                return new ObservableCollection<Product>(products);
+        }
     }
 }

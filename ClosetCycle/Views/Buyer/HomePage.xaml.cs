@@ -16,7 +16,9 @@ public partial class HomePage : ContentPage
 
         if (BindingContext is HomePageViewModel viewModel)
         {
-            await viewModel.LoadProductsAsync(); 
+            await viewModel.LoadProductsAsync();
+            await viewModel.LoadCategoriesAsync();
+            await viewModel.FetchFilteredProductsAsync();
         }
     }
 }
