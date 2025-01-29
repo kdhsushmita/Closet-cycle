@@ -18,7 +18,6 @@ namespace ClosetCycle.ViewModels.Seller
         private readonly IProductRepository _ProductRepository;
         private readonly IUserRepository _UserRepository;
 
-
         [ObservableProperty]
         private ObservableCollection<Product> products = new ObservableCollection<Product>();
 
@@ -33,6 +32,27 @@ namespace ClosetCycle.ViewModels.Seller
 
         [ObservableProperty]
         private string description;
+
+        [ObservableProperty]
+        private string category;
+
+        [ObservableProperty]
+        private string targetAudience;
+
+        [ObservableProperty]
+        private string warranty;
+
+        [ObservableProperty]
+        private bool returnPolicyYes;
+
+        [ObservableProperty]
+        private bool returnPolicyNo;
+
+        [ObservableProperty]
+        private string imagePath;
+
+        [ObservableProperty]
+        private string brand;
 
         public DashboardViewModel(IProductRepository productRepository, IUserRepository userRepository)
         {
@@ -55,10 +75,17 @@ namespace ClosetCycle.ViewModels.Seller
                 var newProduct = new Product
                 {
                     Name = Name,
-                    Condition = Condition,
+                    //Condition = Condition,
+                    Brand = Brand,
                     Price = Price,
                     Description = Description,
-                    SellerId = loggedInUser.Id,  // Set the SellerId to the logged-in user's Id
+                    Category = Category,            
+                    TargetAudience = TargetAudience, 
+                    //Warranty = Warranty,            
+                    ReturnPolicyYes = ReturnPolicyYes,  
+                    ReturnPolicyNo = ReturnPolicyNo,   
+                    ImagePath = ImagePath,          
+                    SellerId = loggedInUser.Id       
                 };
 
                 int result = await _ProductRepository.AddProduct(newProduct);
@@ -69,11 +96,17 @@ namespace ClosetCycle.ViewModels.Seller
 
                     await Application.Current.MainPage.DisplayAlert("Success", "Product added for sale", "OK");
 
-                    // Clear input fields
                     Name = string.Empty;
-                    Condition = string.Empty;
+                    brand = string.Empty;
+                   // Condition = string.Empty;
                     Price = 0;
                     Description = string.Empty;
+                    Category = string.Empty;
+                    TargetAudience = string.Empty;
+                   // Warranty = string.Empty;
+                    ReturnPolicyYes = false;
+                    ReturnPolicyNo = false;
+                    ImagePath = string.Empty;  
                 }
                 else
                 {
@@ -86,6 +119,7 @@ namespace ClosetCycle.ViewModels.Seller
                 Console.WriteLine($"Error adding product: {ex.Message}");
             }
         }
+
 
         [RelayCommand]
         private async void ViewOrders()
