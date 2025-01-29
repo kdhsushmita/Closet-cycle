@@ -23,5 +23,14 @@ namespace ClosetCycle.Repository.Interfaces.OrderInterface
         {
             return await _Connection.InsertAsync(order);
         }
+
+        public async Task<IEnumerable<Order>> GetOrdersByUserIdAsync(int userId)
+        {
+            var orders = await _Connection.Table<Order>()
+                .Where(o => o.SellerId == userId || o.BuyerId == userId)
+                .ToListAsync();
+
+            return orders;
+        }
     }
 }

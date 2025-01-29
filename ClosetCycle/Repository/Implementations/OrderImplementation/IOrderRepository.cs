@@ -10,5 +10,6 @@ namespace ClosetCycle.Repository.Implementations.OrderImplementation
     public interface IOrderRepository
     {
         Task<int> AddOrderAsync(Order order);
+        Task<IEnumerable<Order>> GetOrdersByUserIdAsync(int userId);
     }
 }

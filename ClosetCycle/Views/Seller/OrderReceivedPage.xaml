@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ClosetCycle.Views.Seller.OrderReceivedPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="OrderReceivedPage">
+    <VerticalStackLayout>
+        <Label
+            Margin="10"
+            FontSize="Large"
+            HorizontalOptions="Center"
+            Text="Your Orders" />
+
+        <CollectionView Margin="10" ItemsSource="{Binding Orders}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                        Margin="5"
+                        Padding="10"
+                        BorderColor="LightGray">
+                        <VerticalStackLayout>
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="OrderId"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding OrderId}"
+                                TextColor="Black" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="OrderDate"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding OrderDate}"
+                                TextColor="Gray" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="Product Id"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding ProductId}"
+                                TextColor="DarkBlue" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="Buyer Name"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding BuyerName}"
+                                TextColor="DarkBlue" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="Buyer Email"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding BuyerEmail}"
+                                TextColor="DarkBlue" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="Medium"
+                                Text="Buyer Phone"
+                                TextColor="Black" />
+                            <Label
+                                FontSize="Small"
+                                Text="{Binding BuyerPhone}"
+                                TextColor="DarkBlue" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

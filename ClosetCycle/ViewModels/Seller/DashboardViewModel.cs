@@ -1,6 +1,7 @@
 ﻿using ClosetCycle.Models.ProductModel;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
+using ClosetCycle.Views.Seller;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -91,7 +92,7 @@ namespace ClosetCycle.ViewModels.Seller
         {
             try
             {
-                await Shell.Current.GoToAsync("ViewOrders");
+                await Shell.Current.GoToAsync("OrderReceivedPage");
             }
             catch (Exception ex)
             {
