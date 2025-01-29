@@ -20,4 +20,28 @@ public partial class Dashboard : ContentPage
             await Shell.Current.GoToAsync($"//{nameof(LoginPage)}");
         }
     }
+
+    private async void OnChooseImageClicked(object sender, EventArgs e)
+    {
+        try
+        {
+            var result = await MediaPicker.PickPhotoAsync(new MediaPickerOptions
+            {
+                Title = "Select an image"
+            });
+
+            if (result != null)
+            {
+                SelectedImage.Source = ImageSource.FromFile(result.FullPath);
+                if (BindingContext is DashboardViewModel viewModel)
+                {
+                    viewModel.ImagePath = result.FullPath;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Error", "Failed to select an image: " + ex.Message, "OK");
+        }
+    }
 }

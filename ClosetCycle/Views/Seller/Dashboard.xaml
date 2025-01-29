@@ -40,9 +40,22 @@
                         Source="dashboard_add_product.png"
                         WidthRequest="350" />
 
-                    <Entry Placeholder="Name" Text="{Binding Name}" />
+                    <Label Text="Product Name" />
+                    <Entry Placeholder="Enter product name" Text="{Binding Name}" />
 
-                    <Picker Title="Category">
+                    <Label Text="Product Image" />
+                    <Button Clicked="OnChooseImageClicked" Text="Choose Image" />
+
+                    <Image
+                        x:Name="SelectedImage"
+                        Aspect="AspectFit"
+                        HeightRequest="150"
+                        HorizontalOptions="Center"
+                        Source="{Binding ImagePath}"
+                        WidthRequest="150" />
+
+                    <Label Text="Category" />
+                    <Picker Title="Select a category" SelectedItem="{Binding Category}">
                         <Picker.Items>
                             <x:String>Dresses</x:String>
                             <x:String>Tops</x:String>
@@ -55,27 +68,39 @@
                         </Picker.Items>
                     </Picker>
 
-                    <Label Text="Condition" />
+                    <!--   <Label Text="Condition" />
                     <StackLayout>
-                        <RadioButton Content="New" GroupName="Condition" />
-                        <RadioButton Content="Used" GroupName="Condition" />
-                        <RadioButton Content="Refurbished" GroupName="Condition" />
-                    </StackLayout>
+                        <RadioButton
+                            Content="New"
+                            GroupName="Condition"
+                            IsChecked="{Binding Condition, Mode=TwoWay}" />
+                        <RadioButton
+                            Content="Used"
+                            GroupName="Condition"
+                            IsChecked="{Binding Condition, Mode=TwoWay}" />
+                        <RadioButton
+                            Content="Refurbished"
+                            GroupName="Condition"
+                            IsChecked="{Binding Condition, Mode=TwoWay}" />
+                    </StackLayout>-->
 
-                    <Entry Placeholder="Brand" />
+                    <Label Text="Brand" />
+                    <Entry Placeholder="Enter brand name" Text="{Binding Brand}" />
 
+                    <Label Text="Price" />
                     <Entry
                         Keyboard="Numeric"
-                        Placeholder="Price"
+                        Placeholder="Enter product price"
                         Text="{Binding Price}" />
 
+                    <Label Text="Description" />
                     <Editor
                         HeightRequest="120"
-                        Placeholder="Description"
+                        Placeholder="Enter product description"
                         Text="{Binding Description}" />
 
-
-                    <Picker Title="Target Audience">
+                    <Label Text="Target Audience" />
+                    <Picker Title="Select target audience" SelectedItem="{Binding TargetAudience}">
                         <Picker.Items>
                             <x:String>Women</x:String>
                             <x:String>Teenagers</x:String>
@@ -84,26 +109,34 @@
                         </Picker.Items>
                     </Picker>
 
-                    <Label Text="Warranty Details" />
+                    <!--   <Label Text="Warranty Details" />
                     <StackLayout>
-                        <RadioButton Content="Less than 6 months" GroupName="Warranty" />
-                        <RadioButton Content="6 months to 1 year" GroupName="Warranty" />
-                        <RadioButton Content="More than 1 year" GroupName="Warranty" />
-                    </StackLayout>
-
+                        <RadioButton
+                            Content="Less than 6 months"
+                            GroupName="Warranty"
+                            IsChecked="{Binding Warranty, Mode=TwoWay}" />
+                        <RadioButton
+                            Content="6 months to 1 year"
+                            GroupName="Warranty"
+                            IsChecked="{Binding Warranty, Mode=TwoWay}" />
+                        <RadioButton
+                            Content="More than 1 year"
+                            GroupName="Warranty"
+                            IsChecked="{Binding Warranty, Mode=TwoWay}" />
+                    </StackLayout>-->
 
                     <Label Text="Return Policy" />
                     <StackLayout Orientation="Horizontal">
-                        <CheckBox />
+                        <CheckBox IsChecked="{Binding ReturnPolicyYes}" />
                         <Label Text="Yes" VerticalOptions="Center" />
 
-                        <CheckBox />
+                        <CheckBox IsChecked="{Binding ReturnPolicyNo}" />
                         <Label Text="No" VerticalOptions="Center" />
                     </StackLayout>
 
                 </VerticalStackLayout>
-
             </Frame>
+
 
             <Button
                 Grid.Row="2"

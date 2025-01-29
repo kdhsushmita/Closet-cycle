@@ -54,7 +54,7 @@
                                 <Image
                                     Aspect="AspectFill"
                                     HeightRequest="140"
-                                    Source="product1.png"
+                                    Source="{Binding ImagePath}"
                                     WidthRequest="140" />
                             </Border>
 
