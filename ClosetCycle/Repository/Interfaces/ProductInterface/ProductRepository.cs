@@ -62,5 +62,6 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
                                                 .ToListAsync();
                 return new ObservableCollection<Product>(products);
         }
+
     }
 }

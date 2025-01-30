@@ -3,6 +3,7 @@ using ClosetCycle.Models.ProductModel;
 using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
+using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Nest;
@@ -12,6 +13,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace ClosetCycle.ViewModels.Buyer.HomePage
 {
@@ -46,8 +48,12 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         [ObservableProperty]
         private string _productCondition;
 
-        public ObservableCollection<Product> FilteredProducts { get; set; } = new ObservableCollection<Product>();
+        [ObservableProperty]
+        private Product _selectedProduct;
 
+        public ICommand GetProductByIdCommand { get; }
+
+        public ObservableCollection<Product> FilteredProducts { get; set; } = new ObservableCollection<Product>();
 
         public HomePageViewModel(IOrderRepository orderRepository, IProductRepository productRepository, IUserRepository userRepository)
         {
@@ -55,9 +61,48 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
             ProductCondition = "New";
+            GetProductByIdCommand = new Command<int>(async (Id) => await GetProductByIdAsync(Id));
 
             LoadUserData();
             
+        }
+
+        private async Task GetProductByIdAsync(int id)
+        {
+            try
+            {
+                await Shell.Current.DisplayAlert("Product ID", $"The selected product ID is: {id}", "OK");
+
+                var singleproduct = await _ProductRepository.GetProductByIdAsync(id);
+                if (singleproduct != null)
+                {
+                    _selectedProduct = singleproduct;
+
+                    var productDetails = $"Product Name: {singleproduct.Name}\n" +
+                                $"Category: {singleproduct.Category}\n" +
+                                $"Price: {singleproduct.Price:C}\n" +
+                                $"Condition: {singleproduct.Condition}";
+
+                    await Shell.Current.DisplayAlert("Product Details", productDetails, "OK");
+
+                    var navParam = new Dictionary<string, object>
+                    {
+                        { "ProductDetail", singleproduct }
+                    };
+
+                    await AppShell.Current.GoToAsync(nameof(ProductDetailPage), navParam);
+
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("Error", "Product not found.", "OK");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
+            }
+
         }
 
         public async Task LoadProductsAsync()
@@ -209,6 +254,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 await App.Current.MainPage.DisplayAlert("Error", $"Failed to place order: {ex.Message}", "OK");
             }
         }
+
     }
 }
 
