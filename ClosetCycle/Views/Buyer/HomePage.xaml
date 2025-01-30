@@ -13,7 +13,7 @@
             RowSpacing="20">
 
             <VerticalStackLayout Grid.Row="0" Spacing="5">
-                <Label FontSize="Large" Text="{Binding Name}" />
+                <Label FontSize="Large" Text="{Binding Username}" />
                 <Label FontSize="Subtitle" Text="Pre-Loved goods, perfectly yours." />
             </VerticalStackLayout>
 

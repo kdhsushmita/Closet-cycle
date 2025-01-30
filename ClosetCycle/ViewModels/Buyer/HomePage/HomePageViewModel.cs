@@ -46,6 +46,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         private string name;
 
         [ObservableProperty]
+        private string username;
+
+        [ObservableProperty]
         private string _productCondition;
 
         [ObservableProperty]
@@ -139,7 +142,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 var user = await _UserRepository.GetLoggedInUserAsync();
                 if (user != null)
                 {
-                    Name = $"Hi {user.Name}";
+                    Username = $"Hi {user.Username}";
+                    Name = user.Name;
+
                 }
                 else
                 {
@@ -256,6 +261,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         }
 
     }
+
 }
 
 
