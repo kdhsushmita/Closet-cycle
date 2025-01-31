@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ClosetCycle.Views.Shared.ProductDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ProductDetailPage"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Frame CornerRadius="10" HasShadow="True">
+                <Image
+                    Aspect="AspectFill"
+                    HeightRequest="250"
+                    Source="{Binding SelectedProduct.ImagePath}"
+                    WidthRequest="350" />
+            </Frame>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="24"
+                HorizontalOptions="Center"
+                Text="{Binding SelectedProduct.Name}"
+                TextColor="Black" />
+
+            <Label
+                FontSize="18"
+                HorizontalOptions="Center"
+                Text="{Binding SelectedProduct.Brand} - {Binding SelectedProduct.Category}"
+                TextColor="Gray" />
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="22"
+                HorizontalOptions="Center"
+                Text="{Binding SelectedProduct.Price, StringFormat='Rs {0:N2}'}"
+                TextColor="Green" />
+
+            <Frame
+                Padding="5"
+                BackgroundColor="#f5f5f5"
+                CornerRadius="8">
+                <Label
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    Text="{Binding SelectedProduct.Condition}"
+                    TextColor="Black" />
+            </Frame>
+
+            <Frame
+                Padding="10"
+                BackgroundColor="#f9f9f9"
+                CornerRadius="8">
+                <Label
+                    FontSize="14"
+                    Text="{Binding SelectedProduct.Description}"
+                    TextColor="Gray" />
+            </Frame>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="16"
+                Text="Target Audience: "
+                TextColor="Black" />
+            <Label
+                FontSize="16"
+                Text="{Binding SelectedProduct.TargetAudience}"
+                TextColor="Gray" />
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="16"
+                Text="Return Policy:"
+                TextColor="Black" />
+            <Label
+                FontSize="16"
+                IsVisible="{Binding SelectedProduct.ReturnPolicyYes}"
+                Text="Return available"
+                TextColor="Green" />
+            <Label
+                FontSize="16"
+                IsVisible="{Binding SelectedProduct.ReturnPolicyNo}"
+                Text="No returns"
+                TextColor="Red" />
+
+            <Frame
+                Padding="10"
+                BackgroundColor="#f3f3f3"
+                CornerRadius="8">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="Seller Information"
+                    TextColor="Black" />
+            </Frame>
+
+            <Button
+                BackgroundColor="DarkGreen"
+                CornerRadius="8"
+                HeightRequest="50"
+                HorizontalOptions="FillAndExpand"
+                Text="Order Now"
+                TextColor="White" />
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
