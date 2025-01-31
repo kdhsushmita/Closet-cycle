@@ -29,4 +29,9 @@ public partial class ProfilePage : ContentPage
 
         ArrowIcon.Source = _isFaqExpanded ? "arrow_ups.png" : "down_arrow.png";
     }
+
+    private async void OnOrdersTapped(object sender, TappedEventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(OrderPlacedPage));
+    }
 }

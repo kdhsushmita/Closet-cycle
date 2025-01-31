@@ -64,7 +64,11 @@
                                     Aspect="Fill"
                                     HeightRequest="170"
                                     Source="{Binding ImagePath}"
-                                    WidthRequest="320" />
+                                    WidthRequest="320">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}" CommandParameter="{Binding ProductId}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
 
                                 <Label
                                     Padding="10,5"
@@ -85,7 +89,10 @@
                 FontSize="Large"
                 Text="Trending" />
 
-            <CollectionView Grid.Row="5" ItemsSource="{Binding FilteredProducts}">
+            <CollectionView
+                Grid.Row="5"
+                ItemsSource="{Binding FilteredProducts}"
+                SelectionMode="None">
 
                 <CollectionView.ItemsLayout>
                     <LinearItemsLayout ItemSpacing="10" Orientation="Horizontal" />
@@ -98,13 +105,18 @@
                             StrokeShape="RoundRectangle 10,10,10,10"
                             VerticalOptions="Start">
 
-                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
                                 <Border StrokeShape="RoundRectangle 10,10,10,10" VerticalOptions="Start">
                                     <Image
                                         Aspect="AspectFill"
                                         HeightRequest="140"
                                         Source="{Binding ImagePath}"
-                                        WidthRequest="140" />
+                                        WidthRequest="140">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}" CommandParameter="{Binding ProductId}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
                                 </Border>
 
                                 <Label
@@ -115,16 +127,14 @@
                                 <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:C}'}" />
 
                                 <Button
-                                    Grid.Row="2"
-                                    Margin="20"
-                                    BackgroundColor="DodgerBlue"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}"
-                                    CommandParameter="{Binding ProductId}"
-                                    Text="View Details" />
+                                    Grid.Row="3"
+                                    BackgroundColor="#2196F3"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PlaceOrderCommand}"
+                                    CommandParameter="{Binding .}"
+                                    CornerRadius="5"
+                                    Text="Order"
+                                    TextColor="White" />
                             </Grid>
-
-
-
                         </Border>
 
                     </DataTemplate>

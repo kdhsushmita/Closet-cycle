@@ -18,6 +18,12 @@
 
     <ShellContent ContentTemplate="{DataTemplate shared:LoginPage}" Route="LoginPage" />
 
+    <ShellContent ContentTemplate="{DataTemplate shared:ProductDetailPage}" Route="ProductDetailPage" />
+
+    <ShellContent ContentTemplate="{DataTemplate seller:OrderReceivedPage}" Route="OrderReceivedPage" />
+
+    <ShellContent ContentTemplate="{DataTemplate buyer:OrderPlacedPage}" Route="OrderPlacedPage" />
+
     <TabBar>
         <Tab Title="Home" Icon="homeicon">
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" Route="HomePage" />

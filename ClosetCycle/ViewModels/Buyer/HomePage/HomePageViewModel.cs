@@ -70,31 +70,23 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             
         }
 
-        private async Task GetProductByIdAsync(int id)
+        public async Task GetProductByIdAsync(int id)
         {
             try
             {
-                await Shell.Current.DisplayAlert("Product ID", $"The selected product ID is: {id}", "OK");
+                //await Shell.Current.DisplayAlert("Product ID", $"The selected product ID is: {id}", "OK");
 
                 var singleproduct = await _ProductRepository.GetProductByIdAsync(id);
                 if (singleproduct != null)
                 {
-                    _selectedProduct = singleproduct;
-
-                    var productDetails = $"Product Name: {singleproduct.Name}\n" +
-                                $"Category: {singleproduct.Category}\n" +
-                                $"Price: {singleproduct.Price:C}\n" +
-                                $"Condition: {singleproduct.Condition}";
-
-                    await Shell.Current.DisplayAlert("Product Details", productDetails, "OK");
+                    SetSelectedProduct(singleproduct);
 
                     var navParam = new Dictionary<string, object>
                     {
-                        { "ProductDetail", singleproduct }
+                        { "HomePageViewModel", this }
                     };
 
                     await AppShell.Current.GoToAsync(nameof(ProductDetailPage), navParam);
-
                 }
                 else
                 {
@@ -105,9 +97,12 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             {
                 await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
             }
-
         }
 
+        private void SetSelectedProduct(Product product)
+        {
+            SelectedProduct = product;
+        }
         public async Task LoadProductsAsync()
         {
             try
@@ -205,6 +200,8 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             {
 
                 var selectedProduct = tappedList as Product;
+
+
                 if (selectedProduct == null)
                 {
                     await App.Current.MainPage.DisplayAlert("Error", "Invalid product selection.", "OK");
@@ -229,6 +226,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 var order = new Order
                 {
                     ProductId = selectedProduct.ProductId,
+                    Name = selectedProduct.Name,
+                    Price = selectedProduct.Price,
+                    ImagePath = selectedProduct.ImagePath,
                     SellerId = seller.Id,
                     SellerName = seller.Name,
                     SellerEmail = seller.Email,

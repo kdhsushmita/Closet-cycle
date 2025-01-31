@@ -1,7 +1,6 @@
-using ClosetCycle.Models; 
 using ClosetCycle.Models.ProductModel;
 using ClosetCycle.ViewModels.Buyer.HomePage;
-using Microsoft.Maui.Controls; 
+using Microsoft.Maui.Controls;
 
 namespace ClosetCycle.Views.Shared
 {
@@ -16,5 +15,14 @@ namespace ClosetCycle.Views.Shared
             BindingContext = _viewModel;
         }
 
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+
+            if (_viewModel.SelectedProduct != null)
+            {
+                BindingContext = _viewModel.SelectedProduct;
+            }
+        }
     }
 }

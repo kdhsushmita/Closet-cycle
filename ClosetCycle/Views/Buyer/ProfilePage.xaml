@@ -36,7 +36,7 @@
                 <Image HeightRequest="25" Source="orders" />
                 <Label FontSize="Medium" Text="My Orders" />
                 <HorizontalStackLayout.GestureRecognizers>
-                    <TapGestureRecognizer x:Name="TapOrders" />
+                    <TapGestureRecognizer Tapped="OnOrdersTapped" />
                 </HorizontalStackLayout.GestureRecognizers>
             </HorizontalStackLayout>
 
@@ -50,6 +50,7 @@
                         x:Name="ArrowIcon"
                         HeightRequest="20"
                         Source="arrow_down.png" />
+
                     <HorizontalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnFaqTapped" />
                     </HorizontalStackLayout.GestureRecognizers>
