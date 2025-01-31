@@ -25,6 +25,11 @@
 
     <ShellContent ContentTemplate="{DataTemplate buyer:OrderPlacedPage}" Route="OrderPlacedPage" />
 
+    <ShellContent ContentTemplate="{DataTemplate seller:SellerStatisticsPage}" Route="SellerStatisticsPage" />
+
+    <ShellContent ContentTemplate="{DataTemplate seller:Dashboard}" Route="Dashboard" />
+
+
     <TabBar>
         <Tab Title="Home" Icon="homeicon">
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" Route="HomePage" />

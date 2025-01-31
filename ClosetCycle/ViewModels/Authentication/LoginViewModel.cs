@@ -55,7 +55,7 @@ namespace ClosetCycle.ViewModels.Authentication
                 }
                 else if (user.Role == "Seller")
                 {
-                    await Shell.Current.GoToAsync("Dashboard");
+                    await Shell.Current.GoToAsync("//SellerStatisticsPage");
                 }
             }
             else

@@ -19,6 +19,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
 {
     public partial class HomePageViewModel : ObservableObject
     {
+
         private readonly IProductRepository _ProductRepository;
         private readonly IOrderRepository _OrderRepository;
         private readonly IUserRepository _UserRepository;

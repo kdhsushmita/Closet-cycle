@@ -1,8 +1,180 @@
-<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="ClosetCycle.Views.Seller.SellerStatisticsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="SellerStatisticsPage">
-    <VerticalStackLayout />
+    xmlns:vm="clr-namespace:ClosetCycle.ViewModels.Seller"
+    Title="📶 Order Dashboard">
+
+    <ContentPage.BindingContext>
+        <vm:SellerStatisticsViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout>
+                <CollectionView Margin="20" ItemsSource="{Binding Orders}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="0,10,0,10"
+                                Padding="15"
+                                Stroke="#87A7AC"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Grid
+                                    ColumnDefinitions="*, Auto,1*"
+                                    ColumnSpacing="15"
+                                    RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+
+                                    <Image
+                                        Grid.Row="0"
+                                        Grid.RowSpan="5"
+                                        Grid.Column="0"
+                                        Aspect="AspectFill"
+                                        HeightRequest="180"
+                                        HorizontalOptions="Center"
+                                        Source="{Binding ImagePath}"
+                                        VerticalOptions="FillAndExpand"
+                                        WidthRequest="90" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        Text="{Binding Name}"
+                                        TextColor="Black"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        FontSize="16"
+                                        Text="{Binding Price, StringFormat='Rs {0}'}"
+                                        TextColor="Gray"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="2"
+                                        Grid.Column="1"
+                                        FontSize="16"
+                                        Text="Ordered On :"
+                                        TextColor="Gray"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="2"
+                                        Grid.Column="2"
+                                        FontSize="16"
+                                        Text="{Binding OrderDate, StringFormat='{0:MMMM dd, yyyy}'}"
+                                        TextColor="Gray"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="3"
+                                        Grid.Column="1"
+                                        FontSize="16"
+                                        Text="Ordered By :"
+                                        TextColor="Gray"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="3"
+                                        Grid.Column="2"
+                                        FontSize="16"
+                                        Text="{Binding BuyerName}"
+                                        TextColor="Black"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="4"
+                                        Grid.Column="1"
+                                        FontSize="16"
+                                        Text="Contact Details : "
+                                        TextColor="Gray"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Row="4"
+                                        Grid.Column="2"
+                                        FontSize="16"
+                                        Text="{Binding BuyerPhone}"
+                                        TextColor="Black"
+                                        VerticalTextAlignment="Center" />
+
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid
+            Grid.Row="1"
+            Padding="0"
+            BackgroundColor="#FFFFFF"
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="EndAndExpand">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <BoxView
+                Grid.ColumnSpan="2"
+                BackgroundColor="#efefef"
+                HeightRequest="1"
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Start" />
+
+            <VerticalStackLayout
+                Grid.Column="0"
+                Padding="0,5"
+                HorizontalOptions="Center"
+                Spacing="5"
+                VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSellProductsTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Image
+                    HeightRequest="40"
+                    Source="all_products.png"
+                    WidthRequest="35" />
+                <Label
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Text="Sell Products" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Column="1"
+                Padding="0,5"
+                HorizontalOptions="Center"
+                Spacing="5"
+                VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Image
+                    HeightRequest="40"
+                    Source="user.png"
+                    WidthRequest="30" />
+                <Label
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Text="Profile" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>
