@@ -57,6 +57,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<ProductDetailPage>();
             builder.Services.AddTransient<ProfilePage>();
             builder.Services.AddTransient<OrderPlacedPage>();
+            builder.Services.AddTransient<SellerStatisticsPage>();
 
             return builder.Build();
         }

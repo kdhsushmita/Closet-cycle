@@ -19,13 +19,6 @@
                 Text="Logout"
                 VerticalOptions="End" />
 
-            <Button
-                Grid.Row="0"
-                BackgroundColor="#3D8B3D"
-                Command="{Binding ViewOrdersCommand}"
-                HorizontalOptions="End"
-                Text="View Orders" />
-
             <Frame
                 Grid.Row="1"
                 Padding="15"
