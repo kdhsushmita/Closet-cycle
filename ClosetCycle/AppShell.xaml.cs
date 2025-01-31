@@ -1,4 +1,5 @@
-﻿using ClosetCycle.Views.Buyer;
+﻿using ClosetCycle.Views;
+using ClosetCycle.Views.Buyer;
 using ClosetCycle.Views.Seller;
 using ClosetCycle.Views.Shared;
 

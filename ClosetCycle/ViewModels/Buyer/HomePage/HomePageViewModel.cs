@@ -64,45 +64,21 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
             ProductCondition = "New";
-            GetProductByIdCommand = new Command<int>(async (Id) => await GetProductByIdAsync(Id));
+            GetProductByIdCommand = new Command<int>(OnGetProductById);
 
             LoadUserData();
             
         }
 
-        public async Task GetProductByIdAsync(int id)
+        private async void OnGetProductById(int ProductId)
         {
-            try
+            var product = await _ProductRepository.GetProductByIdAsync(ProductId);
+            if (product != null)
             {
-                //await Shell.Current.DisplayAlert("Product ID", $"The selected product ID is: {id}", "OK");
-
-                var singleproduct = await _ProductRepository.GetProductByIdAsync(id);
-                if (singleproduct != null)
-                {
-                    SetSelectedProduct(singleproduct);
-
-                    var navParam = new Dictionary<string, object>
-                    {
-                        { "HomePageViewModel", this }
-                    };
-
-                    await AppShell.Current.GoToAsync(nameof(ProductDetailPage), navParam);
-                }
-                else
-                {
-                    await Shell.Current.DisplayAlert("Error", "Product not found.", "OK");
-                }
-            }
-            catch (Exception ex)
-            {
-                await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
+                await Shell.Current.GoToAsync($"ProductDetailPage?ProductId={ProductId}");
             }
         }
 
-        private void SetSelectedProduct(Product product)
-        {
-            SelectedProduct = product;
-        }
         public async Task LoadProductsAsync()
         {
             try
