@@ -1,22 +1,29 @@
 using ClosetCycle.ViewModels.Seller;
 
-namespace ClosetCycle.Views.Seller;
-
-public partial class OrderReceivedPage : ContentPage
+namespace ClosetCycle.Views.Seller
 {
-	public OrderReceivedPage(OrderReceivedViewModel orderViewModel)
-	{
-		InitializeComponent();
-        BindingContext = orderViewModel;
-    }
-
-    protected override async void OnAppearing()
+    [QueryProperty("ViewModel", "viewModel")]
+    public partial class OrderReceivedPage : ContentPage
     {
-        base.OnAppearing();
+        public OrderReceivedViewModel ViewModel { get; set; }
 
-        if (BindingContext is OrderReceivedViewModel viewModel)
+        public OrderReceivedPage()
         {
-            await viewModel.LoadOrders();
+            InitializeComponent();
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            if (ViewModel != null)
+            {
+                await ViewModel.LoadOrders();
+            }
+            else
+            {
+                await App.Current.MainPage.DisplayAlert("Error", "BindingContext is not set properly", "OK");
+            }
         }
     }
 }

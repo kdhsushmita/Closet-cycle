@@ -2,14 +2,116 @@
 <ContentPage
     x:Class="ClosetCycle.Views.Buyer.ProfilePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ProfilePage">
-    <VerticalStackLayout>
-        <Button
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid RowDefinitions="Auto,5*,1*" RowSpacing="0">
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Padding="10"
+            BackgroundColor="#343434"
+            Spacing="5"
+            VerticalOptions="Start">
+
+            <ImageButton
+                Padding="0"
+                Aspect="AspectFill"
+                CornerRadius="60"
+                HeightRequest="120"
+                Source="profile.svg"
+                WidthRequest="120" />
+
+            <Label
+                HorizontalOptions="Center"
+                Text="{Binding Name}"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            Grid.Row="1"
             Margin="20"
+            Spacing="20">
+            <HorizontalStackLayout Spacing="10">
+                <Image HeightRequest="25" Source="orders" />
+                <Label FontSize="Medium" Text="My Orders" />
+                <HorizontalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOrdersTapped" />
+                </HorizontalStackLayout.GestureRecognizers>
+            </HorizontalStackLayout>
+
+            <Border BackgroundColor="Gray" HeightRequest="1" />
+
+            <VerticalStackLayout>
+                <HorizontalStackLayout Spacing="10">
+                    <Image HeightRequest="25" Source="faq" />
+                    <Label FontSize="Medium" Text="FAQ" />
+                    <Image
+                        x:Name="ArrowIcon"
+                        HeightRequest="20"
+                        Source="arrow_down.png" />
+
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFaqTapped" />
+                    </HorizontalStackLayout.GestureRecognizers>
+                </HorizontalStackLayout>
+
+                <VerticalStackLayout
+                    x:Name="FaqFactsLayout"
+                    Padding="15"
+                    HorizontalOptions="FillAndExpand"
+                    IsVisible="False"
+                    Spacing="15">
+
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="#ddd"
+                        CornerRadius="8">
+                        <Label
+                            FontSize="Small"
+                            Text="1. Thrifting reduces textile waste and promotes sustainability."
+                            TextColor="#333" />
+                    </Frame>
+
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="#ddd"
+                        CornerRadius="8">
+                        <Label
+                            FontSize="Small"
+                            Text="2. You can find unique and vintage fashion pieces while thrifting."
+                            TextColor="#333" />
+                    </Frame>
+
+                    <Frame
+                        Padding="10"
+                        BackgroundColor="White"
+                        BorderColor="#ddd"
+                        CornerRadius="8">
+                        <Label
+                            FontSize="Small"
+                            Text="3. Buying second-hand clothing is an affordable and eco-friendly choice."
+                            TextColor="#333" />
+                    </Frame>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="Gray" HeightRequest="1" />
+
+        </VerticalStackLayout>
+
+        <Button
+            Grid.Row="2"
+            BackgroundColor="Transparent"
             Clicked="OnLogoutClicked"
+            FontSize="Medium"
             HorizontalOptions="Center"
             Text="Logout"
-            VerticalOptions="End" />
-    </VerticalStackLayout>
+            TextColor="Red" />
+    </Grid>
+
 </ContentPage>

@@ -13,6 +13,7 @@ using ClosetCycle.Repository.Interfaces.ProductInterface;
 using ClosetCycle.ViewModels.Buyer.HomePage;
 using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Interfaces.OrderInterface;
+using ClosetCycle.Views;
 
 namespace ClosetCycle
 {
@@ -54,6 +55,8 @@ namespace ClosetCycle
             builder.Services.AddTransient<Dashboard>();
             builder.Services.AddTransient<HomePage>();
             builder.Services.AddSingleton<ProductDetailPage>();
+            builder.Services.AddTransient<ProfilePage>();
+            builder.Services.AddTransient<OrderPlacedPage>();
 
             return builder.Build();
         }

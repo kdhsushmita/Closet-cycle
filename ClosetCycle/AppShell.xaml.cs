@@ -1,4 +1,5 @@
-﻿using ClosetCycle.Views.Buyer;
+﻿using ClosetCycle.Views;
+using ClosetCycle.Views.Buyer;
 using ClosetCycle.Views.Seller;
 using ClosetCycle.Views.Shared;
 
@@ -13,6 +14,7 @@ namespace ClosetCycle
             Routing.RegisterRoute(nameof(RegisterPage), typeof(RegisterPage));
             Routing.RegisterRoute(nameof(Dashboard), typeof(Dashboard));
             Routing.RegisterRoute(nameof(OrderReceivedPage), typeof(OrderReceivedPage));
+            Routing.RegisterRoute(nameof(OrderPlacedPage), typeof(OrderPlacedPage));
             Routing.RegisterRoute(nameof(ProductDetailPage), typeof(ProductDetailPage));
         }
     }

@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="ClosetCycle.Views.Shared.ProductDetailPage"
+    x:Class="ClosetCycle.Views.ProductDetailPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ProductDetailPage"
-    BackgroundColor="White">
+    Title="Product Detail">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
-
             <Frame CornerRadius="10" HasShadow="True">
                 <Image
                     Aspect="AspectFill"
@@ -17,17 +15,23 @@
                     WidthRequest="350" />
             </Frame>
 
+
             <Label
-                FontAttributes="Bold"
                 FontSize="24"
                 HorizontalOptions="Center"
                 Text="{Binding SelectedProduct.Name}"
-                TextColor="Black" />
+                VerticalOptions="Start" />
 
             <Label
                 FontSize="18"
                 HorizontalOptions="Center"
-                Text="{Binding SelectedProduct.Brand} - {Binding SelectedProduct.Category}"
+                Text="{Binding SelectedProduct.Brand}"
+                TextColor="Gray" />
+
+            <Label
+                FontSize="18"
+                HorizontalOptions="Center"
+                Text="{Binding SelectedProduct.Category}"
                 TextColor="Gray" />
 
             <Label
@@ -103,8 +107,8 @@
                 Text="Order Now"
                 TextColor="White" />
 
-
-
         </VerticalStackLayout>
     </ScrollView>
+
+
 </ContentPage>

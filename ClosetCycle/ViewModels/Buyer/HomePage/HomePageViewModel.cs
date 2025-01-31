@@ -46,6 +46,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         private string name;
 
         [ObservableProperty]
+        private string username;
+
+        [ObservableProperty]
         private string _productCondition;
 
         [ObservableProperty]
@@ -61,48 +64,19 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
             ProductCondition = "New";
-            GetProductByIdCommand = new Command<int>(async (Id) => await GetProductByIdAsync(Id));
+            GetProductByIdCommand = new Command<int>(OnGetProductById);
 
             LoadUserData();
             
         }
 
-        private async Task GetProductByIdAsync(int id)
+        private async void OnGetProductById(int ProductId)
         {
-            try
+            var product = await _ProductRepository.GetProductByIdAsync(ProductId);
+            if (product != null)
             {
-                await Shell.Current.DisplayAlert("Product ID", $"The selected product ID is: {id}", "OK");
-
-                var singleproduct = await _ProductRepository.GetProductByIdAsync(id);
-                if (singleproduct != null)
-                {
-                    _selectedProduct = singleproduct;
-
-                    var productDetails = $"Product Name: {singleproduct.Name}\n" +
-                                $"Category: {singleproduct.Category}\n" +
-                                $"Price: {singleproduct.Price:C}\n" +
-                                $"Condition: {singleproduct.Condition}";
-
-                    await Shell.Current.DisplayAlert("Product Details", productDetails, "OK");
-
-                    var navParam = new Dictionary<string, object>
-                    {
-                        { "ProductDetail", singleproduct }
-                    };
-
-                    await AppShell.Current.GoToAsync(nameof(ProductDetailPage), navParam);
-
-                }
-                else
-                {
-                    await Shell.Current.DisplayAlert("Error", "Product not found.", "OK");
-                }
+                await Shell.Current.GoToAsync($"ProductDetailPage?ProductId={ProductId}");
             }
-            catch (Exception ex)
-            {
-                await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
-            }
-
         }
 
         public async Task LoadProductsAsync()
@@ -139,7 +113,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 var user = await _UserRepository.GetLoggedInUserAsync();
                 if (user != null)
                 {
-                    Name = $"Hi {user.Name}";
+                    Username = $"Hi {user.Username}";
+                    Name = user.Name;
+
                 }
                 else
                 {
@@ -200,6 +176,8 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             {
 
                 var selectedProduct = tappedList as Product;
+
+
                 if (selectedProduct == null)
                 {
                     await App.Current.MainPage.DisplayAlert("Error", "Invalid product selection.", "OK");
@@ -224,6 +202,9 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 var order = new Order
                 {
                     ProductId = selectedProduct.ProductId,
+                    Name = selectedProduct.Name,
+                    Price = selectedProduct.Price,
+                    ImagePath = selectedProduct.ImagePath,
                     SellerId = seller.Id,
                     SellerName = seller.Name,
                     SellerEmail = seller.Email,
@@ -256,6 +237,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         }
 
     }
+
 }
 
 

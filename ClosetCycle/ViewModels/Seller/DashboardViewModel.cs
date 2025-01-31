@@ -126,7 +126,7 @@ namespace ClosetCycle.ViewModels.Seller
         {
             try
             {
-                await Shell.Current.GoToAsync("OrderReceivedPage");
+                await Shell.Current.GoToAsync(nameof(OrderReceivedPage));
             }
             catch (Exception ex)
             {

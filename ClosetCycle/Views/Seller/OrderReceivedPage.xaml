@@ -42,7 +42,7 @@
                                 FontSize="Medium"
                                 Text="Product Id"
                                 TextColor="Black" />
-                            
+
                             <Label
                                 FontSize="Small"
                                 Text="{Binding ProductId}"

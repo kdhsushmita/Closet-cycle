@@ -14,6 +14,9 @@ namespace ClosetCycle.Models.OrderModel
         [PrimaryKey, AutoIncrement]
         public int OrderId { get; set; }
         public int ProductId { get; set; }
+        public string Name { get; set; }
+        public string ImagePath { get; set; }
+        public decimal Price { get; set; }
         public int SellerId { get; set; } 
         public DateTime OrderDate { get; set; }
         public int BuyerId { get; set; }
