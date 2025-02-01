@@ -15,7 +15,7 @@
             <Frame
                 Grid.Row="1"
                 Padding="15"
-                BackgroundColor="White">
+                BackgroundColor="#ffffff">
 
                 <VerticalStackLayout Spacing="10">
 

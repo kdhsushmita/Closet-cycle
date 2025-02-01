@@ -21,11 +21,16 @@ namespace ClosetCycle.ViewModels.Seller
         [ObservableProperty]
         private ObservableCollection<Order> orders = new ObservableCollection<Order>();
 
+        [ObservableProperty]
+        private string _CurrentDate;
+
         public OrderReceivedViewModel(IOrderRepository orderRepository, IUserRepository userRepository,IProductRepository productRepository)
         {
             _OrderRepository = orderRepository;
             _UserRepository = userRepository;
             _ProductRepository = productRepository;
+
+            CurrentDate = DateTime.Now.ToString("d MMMM yyyy");
         }
 
         public async Task LoadOrders()
