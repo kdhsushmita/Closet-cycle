@@ -126,7 +126,7 @@
 
                                 <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:C}'}" />
 
-                                <Button
+                                <!-- <Button
                                     Grid.Row="3"
                                     BackgroundColor="#2196F3"
                                     Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PlaceOrderCommand}"
@@ -135,7 +135,7 @@
                                     Text="Order"
                                     TextColor="White" />
 
-                                <!--  <Button
+                                 <Button
                                     Grid.Row="4"
                                     Margin="20"
                                     BackgroundColor="DodgerBlue"

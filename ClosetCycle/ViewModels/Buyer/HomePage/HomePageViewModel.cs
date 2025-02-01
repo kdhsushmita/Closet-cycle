@@ -99,7 +99,6 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
 
         }
 
-
         public async Task LoadProductsAsync()
         {
             try
@@ -195,9 +194,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         {
             try
             {
-
                 var selectedProduct = tappedList as Product;
-
 
                 if (selectedProduct == null)
                 {
