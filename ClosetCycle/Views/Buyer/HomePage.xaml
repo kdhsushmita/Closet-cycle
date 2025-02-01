@@ -134,14 +134,21 @@
                                     CornerRadius="5"
                                     Text="Order"
                                     TextColor="White" />
+
+                                <!--  <Button
+                                    Grid.Row="4"
+                                    Margin="20"
+                                    BackgroundColor="DodgerBlue"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}"
+                                    CommandParameter="{Binding ProductId}"
+                                    Text="View detail" />-->
+
                             </Grid>
                         </Border>
 
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
-
-
         </Grid>
     </ScrollView>
 </ContentPage>

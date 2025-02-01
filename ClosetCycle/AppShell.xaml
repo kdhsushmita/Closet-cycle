@@ -19,8 +19,6 @@
 
     <ShellContent ContentTemplate="{DataTemplate shared:LoginPage}" Route="LoginPage" />
 
-    <ShellContent ContentTemplate="{DataTemplate views:ProductDetailPage}" Route="ProductDetailPage" />
-
     <ShellContent ContentTemplate="{DataTemplate buyer:OrderPlacedPage}" Route="OrderPlacedPage" />
 
     <ShellContent ContentTemplate="{DataTemplate seller:SellerStatisticsPage}" Route="SellerStatisticsPage" />

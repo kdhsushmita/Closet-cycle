@@ -55,11 +55,11 @@ namespace ClosetCycle
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<SellProduct>();
             builder.Services.AddTransient<HomePage>();
-            builder.Services.AddSingleton<ProductDetailPage>();
             builder.Services.AddTransient<ProfilePage>();
             builder.Services.AddTransient<OrderPlacedPage>();
             builder.Services.AddTransient<SellerStatisticsPage>();
             builder.Services.AddTransient<ViewProduct>();
+            builder.Services.AddTransient<SingleProductDetailPage>();
 
             return builder.Build();
         }
