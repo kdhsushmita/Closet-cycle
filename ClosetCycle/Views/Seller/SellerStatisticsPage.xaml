@@ -10,7 +10,6 @@
         <vm:SellerStatisticsViewModel />
     </ContentPage.BindingContext>
 
-
     <Grid Margin="0,20,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -39,7 +38,7 @@
                     FontSize="22"
                     Text="Orders"
                     TextColor="#333333" />
-                <CollectionView ItemsSource="{Binding Orders}">
+                <CollectionView EmptyView="No orders received yet." ItemsSource="{Binding Orders}">
                     <CollectionView.ItemsLayout>
                         <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
                     </CollectionView.ItemsLayout>
@@ -49,7 +48,7 @@
                             <Frame
                                 Margin="20,20,20,0"
                                 Padding="15"
-                                BackgroundColor="AntiqueWhite"
+                                BackgroundColor="#E5E5E5"
                                 BorderColor="Transparent"
                                 CornerRadius="10"
                                 HasShadow="False">

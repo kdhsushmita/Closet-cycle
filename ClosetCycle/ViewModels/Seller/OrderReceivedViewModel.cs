@@ -45,24 +45,12 @@ namespace ClosetCycle.ViewModels.Seller
             {
                 var fetchedOrders = await _OrderRepository.GetOrdersByUserIdAsync(loggedInUser.Id);
 
-                if (fetchedOrders == null || !fetchedOrders.Any())
-                {
-                    await Application.Current.MainPage.DisplayAlert("Orders", "No orders found.", "OK");
-                    return;
-                }
-
                 Orders.Clear();
                 foreach (var order in fetchedOrders)
                 {
                     Orders.Add(order);
                 }
 
-                string orderDetails = string.Join("\n\n", fetchedOrders.Select(o =>
-                    $"Order ID: {o.OrderId}\n" +
-                    $"Date: {o.OrderDate:dd MMM yyyy}\n" 
-                ));
-
-              //  await Application.Current.MainPage.DisplayAlert("Your Orders", orderDetails, "OK");
             }
         }
 

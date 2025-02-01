@@ -31,6 +31,4 @@ public partial class SellerStatisticsPage : ContentPage
     {
         await Shell.Current.GoToAsync("ProfilePage");
     }
-
-
 }

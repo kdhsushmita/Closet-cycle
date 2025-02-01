@@ -238,7 +238,6 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         }
 
     }
-
 }
 
 

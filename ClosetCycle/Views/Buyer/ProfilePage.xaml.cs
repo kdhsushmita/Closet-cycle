@@ -1,25 +1,18 @@
-using ClosetCycle.ViewModels.Buyer.HomePage;
+using ClosetCycle.Repository.Interfaces.Authentication;
+using ClosetCycle.ViewModels.Authentication;
 using ClosetCycle.Views.Shared;
+using System;
 
 namespace ClosetCycle.Views.Buyer;
 
 public partial class ProfilePage : ContentPage
 {
     private bool _isFaqExpanded = false;
-    public ProfilePage(HomePageViewModel homePageViewModel)
+
+    public ProfilePage(LoginViewModel loginViewModel)
     {
         InitializeComponent();
-        BindingContext = homePageViewModel;
-    }
-
-    private async void OnLogoutClicked(object sender, EventArgs e)
-    {
-        bool confirmLogout = await DisplayAlert("Logout", "Are you sure you want to logout?", "Yes", "No");
-
-        if (confirmLogout)
-        {
-            await Shell.Current.GoToAsync($"//{nameof(LoginPage)}");
-        }
+        BindingContext = loginViewModel;
     }
 
     private void OnFaqTapped(object sender, EventArgs e)
@@ -33,5 +26,20 @@ public partial class ProfilePage : ContentPage
     private async void OnOrdersTapped(object sender, TappedEventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(OrderPlacedPage));
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if (BindingContext is LoginViewModel viewModel)
+        {
+            // Checking if role is available before accessing it
+            if (!string.IsNullOrEmpty(viewModel.LoggedInUserRole) && viewModel.LoggedInUserRole == "Seller")
+            {
+                MyOrdersSection.IsVisible = false;
+                MyOrdersSectionSeperator.IsVisible = false;
+            }
+        }
     }
 }
