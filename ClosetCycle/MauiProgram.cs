@@ -45,14 +45,14 @@ namespace ClosetCycle
             //view model
             builder.Services.AddSingleton<RegisterViewModel>();
             builder.Services.AddSingleton<LoginViewModel>();
-            builder.Services.AddSingleton<DashboardViewModel>();
+            builder.Services.AddSingleton<SellProductViewModel>();
             builder.Services.AddSingleton<HomePageViewModel>();
             builder.Services.AddSingleton<OrderReceivedViewModel>();
 
             //views
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
-            builder.Services.AddTransient<Dashboard>();
+            builder.Services.AddTransient<SellProduct>();
             builder.Services.AddTransient<HomePage>();
             builder.Services.AddSingleton<ProductDetailPage>();
             builder.Services.AddTransient<ProfilePage>();

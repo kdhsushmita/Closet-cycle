@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace ClosetCycle.ViewModels.Seller
 {
-    public partial class DashboardViewModel : ObservableObject
+    public partial class SellProductViewModel : ObservableObject
     {
         private readonly IProductRepository _ProductRepository;
         private readonly IUserRepository _UserRepository;
@@ -54,10 +54,20 @@ namespace ClosetCycle.ViewModels.Seller
         [ObservableProperty]
         private string brand;
 
-        public DashboardViewModel(IProductRepository productRepository, IUserRepository userRepository)
+        public SellProductViewModel(IProductRepository productRepository, IUserRepository userRepository)
         {
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
+        }
+
+        partial void OnReturnPolicyYesChanged(bool value)
+        {
+            if (value) ReturnPolicyNo = false; 
+        }
+
+        partial void OnReturnPolicyNoChanged(bool value)
+        {
+            if (value) ReturnPolicyYes = false; 
         }
 
         [RelayCommand]
@@ -120,18 +130,5 @@ namespace ClosetCycle.ViewModels.Seller
             }
         }
 
-
-        [RelayCommand]
-        private async void ViewOrders()
-        {
-            try
-            {
-                await Shell.Current.GoToAsync(nameof(OrderReceivedPage));
-            }
-            catch (Exception ex)
-            {
-                await App.Current.MainPage.DisplayAlert("Error", $"Failed to navigate to orders: {ex.Message}", "OK");
-            }
-        }
     }
 }

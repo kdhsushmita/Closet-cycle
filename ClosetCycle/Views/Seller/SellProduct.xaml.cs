@@ -3,12 +3,12 @@ using ClosetCycle.Views.Shared;
 
 namespace ClosetCycle.Views.Seller;
 
-public partial class Dashboard : ContentPage
+public partial class SellProduct : ContentPage
 {
-	public Dashboard(DashboardViewModel dashboardViewModel)
+	public SellProduct(SellProductViewModel sellProductViewModel)
 	{
 		InitializeComponent();
-        BindingContext = dashboardViewModel;
+        BindingContext = sellProductViewModel;
     }
 
     private async void OnLogoutClicked(object sender, EventArgs e)
@@ -33,7 +33,7 @@ public partial class Dashboard : ContentPage
             if (result != null)
             {
                 SelectedImage.Source = ImageSource.FromFile(result.FullPath);
-                if (BindingContext is DashboardViewModel viewModel)
+                if (BindingContext is SellProductViewModel viewModel)
                 {
                     viewModel.ImagePath = result.FullPath;
                 }

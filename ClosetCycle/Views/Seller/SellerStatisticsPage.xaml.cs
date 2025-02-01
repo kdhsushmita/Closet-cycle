@@ -20,7 +20,7 @@ public partial class SellerStatisticsPage : ContentPage
 
     private async void OnSellProductsTapped(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("Dashboard");
+        await Shell.Current.GoToAsync("SellProduct");
     }
 
     private async void OnProfileTapped(object sender, EventArgs e)

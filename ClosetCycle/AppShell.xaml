@@ -21,20 +21,18 @@
 
     <ShellContent ContentTemplate="{DataTemplate views:ProductDetailPage}" Route="ProductDetailPage" />
 
-    <ShellContent ContentTemplate="{DataTemplate seller:OrderReceivedPage}" Route="OrderReceivedPage" />
-
     <ShellContent ContentTemplate="{DataTemplate buyer:OrderPlacedPage}" Route="OrderPlacedPage" />
 
     <ShellContent ContentTemplate="{DataTemplate seller:SellerStatisticsPage}" Route="SellerStatisticsPage" />
 
-    <ShellContent ContentTemplate="{DataTemplate seller:Dashboard}" Route="Dashboard" />
+    <ShellContent ContentTemplate="{DataTemplate seller:SellProduct}" Route="SellProduct" />
 
 
     <TabBar>
         <Tab Title="Home" Icon="homeicon">
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" Route="HomePage" />
         </Tab>
-        <Tab Title="Cart" Icon="shoppingcart">
+        <Tab Title="All Products" Icon="online_shopping">
             <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
         </Tab>
         <Tab Title="Favorites" Icon="wishlist">

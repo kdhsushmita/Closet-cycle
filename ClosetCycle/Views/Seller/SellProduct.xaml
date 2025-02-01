@@ -1,23 +1,16 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="ClosetCycle.Views.Seller.Dashboard"
+    x:Class="ClosetCycle.Views.Seller.SellProduct"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Add Product">
 
     <ScrollView>
-
+        <!--  ltbr  -->
         <Grid
-            Margin="20,30,20,40"
+            Margin="25,0,25,40"
             RowDefinitions="Auto,Auto,Auto"
             RowSpacing="20">
-
-            <Button
-                Margin="20"
-                Clicked="OnLogoutClicked"
-                HorizontalOptions="Center"
-                Text="Logout"
-                VerticalOptions="End" />
 
             <Frame
                 Grid.Row="1"
@@ -37,15 +30,17 @@
                     <Entry Placeholder="Enter product name" Text="{Binding Name}" />
 
                     <Label Text="Product Image" />
-                    <Button Clicked="OnChooseImageClicked" Text="Choose Image" />
-
                     <Image
                         x:Name="SelectedImage"
                         Aspect="AspectFit"
-                        HeightRequest="150"
+                        HeightRequest="200"
                         HorizontalOptions="Center"
-                        Source="{Binding ImagePath}"
-                        WidthRequest="150" />
+                        Source="addproduct_image1.jpg"
+                        WidthRequest="250">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnChooseImageClicked" />
+                        </Image.GestureRecognizers>
+                    </Image>
 
                     <Label Text="Category" />
                     <Picker Title="Select a category" SelectedItem="{Binding Category}">
@@ -128,16 +123,15 @@
 
                     <Label Text="Return Policy" />
                     <StackLayout Orientation="Horizontal">
-                        <CheckBox IsChecked="{Binding ReturnPolicyYes}" />
+                        <CheckBox IsChecked="{Binding ReturnPolicyYes, Mode=TwoWay}" />
                         <Label Text="Yes" VerticalOptions="Center" />
 
-                        <CheckBox IsChecked="{Binding ReturnPolicyNo}" />
+                        <CheckBox IsChecked="{Binding ReturnPolicyNo, Mode=TwoWay}" />
                         <Label Text="No" VerticalOptions="Center" />
                     </StackLayout>
 
                 </VerticalStackLayout>
             </Frame>
-
 
             <Button
                 Grid.Row="2"
@@ -147,8 +141,5 @@
 
         </Grid>
     </ScrollView>
-
-
-
 
 </ContentPage>
