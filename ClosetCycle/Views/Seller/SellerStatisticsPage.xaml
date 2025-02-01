@@ -49,7 +49,7 @@
                             <Frame
                                 Margin="20,20,20,0"
                                 Padding="15"
-                                BackgroundColor="#ffffff"
+                                BackgroundColor="AntiqueWhite"
                                 BorderColor="Transparent"
                                 CornerRadius="10"
                                 HasShadow="False">
@@ -152,17 +152,37 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <BoxView
                 Grid.ColumnSpan="2"
                 BackgroundColor="#efefef"
-                HeightRequest="1"
+                HeightRequest="2"
                 HorizontalOptions="FillAndExpand"
                 VerticalOptions="Start" />
 
             <VerticalStackLayout
                 Grid.Column="0"
+                Padding="0,5"
+                HorizontalOptions="Center"
+                Spacing="5"
+                VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMyProductsTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Image
+                    HeightRequest="40"
+                    Source="myproducts.png"
+                    WidthRequest="35" />
+                <Label
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Text="My Products" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Column="1"
                 Padding="0,5"
                 HorizontalOptions="Center"
                 Spacing="5"
@@ -181,7 +201,7 @@
             </VerticalStackLayout>
 
             <VerticalStackLayout
-                Grid.Column="1"
+                Grid.Column="2"
                 Padding="0,5"
                 HorizontalOptions="Center"
                 Spacing="5"

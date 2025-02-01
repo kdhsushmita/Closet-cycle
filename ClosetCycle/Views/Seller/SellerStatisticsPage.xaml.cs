@@ -17,6 +17,10 @@ public partial class SellerStatisticsPage : ContentPage
         base.OnAppearing();
         await _viewModel.LoadOrders();
     }
+    private async void OnMyProductsTapped(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("ViewProduct");
+    }
 
     private async void OnSellProductsTapped(object sender, EventArgs e)
     {

@@ -48,6 +48,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<SellProductViewModel>();
             builder.Services.AddSingleton<HomePageViewModel>();
             builder.Services.AddSingleton<OrderReceivedViewModel>();
+            builder.Services.AddSingleton<MyProductViewModel>();
 
             //views
             builder.Services.AddTransient<LoginPage>();
@@ -58,6 +59,7 @@ namespace ClosetCycle
             builder.Services.AddTransient<ProfilePage>();
             builder.Services.AddTransient<OrderPlacedPage>();
             builder.Services.AddTransient<SellerStatisticsPage>();
+            builder.Services.AddTransient<ViewProduct>();
 
             return builder.Build();
         }

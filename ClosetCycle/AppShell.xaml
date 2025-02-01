@@ -27,6 +27,7 @@
 
     <ShellContent ContentTemplate="{DataTemplate seller:SellProduct}" Route="SellProduct" />
 
+    <ShellContent ContentTemplate="{DataTemplate seller:ViewProduct}" Route="ViewProduct" />
 
     <TabBar>
         <Tab Title="Home" Icon="homeicon">
