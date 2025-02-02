@@ -29,6 +29,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
                                 <Label
@@ -63,6 +64,31 @@
                                     Grid.Column="1"
                                     Text="{Binding Price, StringFormat='${0}'}"
                                     VerticalOptions="Center" />
+
+                                <HorizontalStackLayout
+                                    Grid.Row="0"
+                                    Grid.Column="2"
+                                    Spacing="10">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        Source="edit.png"
+                                        WidthRequest="20">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}" CommandParameter="{Binding ProductId}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                    <Image
+                                        HeightRequest="18"
+                                        Source="delete.png"
+                                        WidthRequest="20">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteProductByIdCommand}" CommandParameter="{Binding ProductId}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+
+                                </HorizontalStackLayout>
                             </Grid>
                         </Frame>
                     </DataTemplate>

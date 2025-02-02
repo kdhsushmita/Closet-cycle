@@ -24,6 +24,7 @@
 
             <CollectionView
                 Grid.Row="2"
+                EmptyView="No categories yet."
                 ItemsSource="{Binding Categories}"
                 SelectionMode="Single">
                 <CollectionView.ItemsLayout>
@@ -91,6 +92,7 @@
 
             <CollectionView
                 Grid.Row="5"
+                EmptyView="No products placed for sale yet."
                 ItemsSource="{Binding FilteredProducts}"
                 SelectionMode="None">
 

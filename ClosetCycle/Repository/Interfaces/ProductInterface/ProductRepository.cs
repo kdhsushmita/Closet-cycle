@@ -67,6 +67,14 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
         {
             return await _Connection.Table<Product>().Where(p => p.SellerId == userId).ToListAsync();
         }
-
+        public async Task<int> DeleteProductAsync(int productId)
+        {
+            var product = await _Connection.Table<Product>().FirstOrDefaultAsync(p => p.ProductId == productId);
+            if (product != null)
+            {
+                return await _Connection.DeleteAsync(product);
+            }
+            return 0; 
+        }
     }
 }

@@ -171,7 +171,7 @@
                     <TapGestureRecognizer Tapped="OnMyProductsTapped" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Image
-                    HeightRequest="40"
+                    HeightRequest="30"
                     Source="myproducts.png"
                     WidthRequest="35" />
                 <Label
@@ -190,9 +190,9 @@
                     <TapGestureRecognizer Tapped="OnSellProductsTapped" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Image
-                    HeightRequest="40"
+                    HeightRequest="32"
                     Source="all_products.png"
-                    WidthRequest="35" />
+                    WidthRequest="45" />
                 <Label
                     FontSize="14"
                     HorizontalOptions="Center"
@@ -209,7 +209,7 @@
                     <TapGestureRecognizer Tapped="OnProfileTapped" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Image
-                    HeightRequest="40"
+                    HeightRequest="30"
                     Source="user.png"
                     WidthRequest="30" />
                 <Label
