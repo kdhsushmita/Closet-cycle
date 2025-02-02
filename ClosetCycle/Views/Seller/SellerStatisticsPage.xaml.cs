@@ -4,18 +4,22 @@ namespace ClosetCycle.Views.Seller;
 
 public partial class SellerStatisticsPage : ContentPage
 {
-    private readonly OrderReceivedViewModel _viewModel;
-    public SellerStatisticsPage(OrderReceivedViewModel viewModel)
-	{
+    private readonly OrderReceivedViewModel _orderReceivedViewModel;
+    private readonly MyProductViewModel _myProductViewModel;
+    public SellerStatisticsPage(OrderReceivedViewModel orderReceivedViewModel, MyProductViewModel myProductViewModel)
+    {
 		InitializeComponent();
-        _viewModel = viewModel;
-        BindingContext = _viewModel;
+        _orderReceivedViewModel = orderReceivedViewModel;
+        _myProductViewModel = myProductViewModel;
+
+        BindingContext = this;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.LoadOrders();
+        await _orderReceivedViewModel.LoadOrders();
+        await _myProductViewModel.LoadMyProductsAsync();
     }
     private async void OnMyProductsTapped(object sender, EventArgs e)
     {
@@ -31,4 +35,7 @@ public partial class SellerStatisticsPage : ContentPage
     {
         await Shell.Current.GoToAsync("ProfilePage");
     }
+
+    public MyProductViewModel MyProducts => _myProductViewModel;
+    public OrderReceivedViewModel MyOrders => _orderReceivedViewModel;
 }

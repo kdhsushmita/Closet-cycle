@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Controls;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace ClosetCycle.ViewModels.Seller
 {
@@ -24,6 +25,11 @@ namespace ClosetCycle.ViewModels.Seller
         [ObservableProperty]
         private string _CurrentDate;
 
+        [ObservableProperty]
+        private int orderCount;
+
+        public ICommand NavigateToAddProductPageCommand { get; }
+
         public OrderReceivedViewModel(IOrderRepository orderRepository, IUserRepository userRepository,IProductRepository productRepository)
         {
             _OrderRepository = orderRepository;
@@ -31,6 +37,11 @@ namespace ClosetCycle.ViewModels.Seller
             _ProductRepository = productRepository;
 
             CurrentDate = DateTime.Now.ToString("d MMMM yyyy");
+
+            NavigateToAddProductPageCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync("SellProduct");
+            });
         }
 
         public async Task LoadOrders()
@@ -50,7 +61,7 @@ namespace ClosetCycle.ViewModels.Seller
                 {
                     Orders.Add(order);
                 }
-
+                OrderCount = Orders.Count;
             }
         }
 

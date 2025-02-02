@@ -19,12 +19,22 @@ namespace ClosetCycle.ViewModels.Seller
 
         public ICommand DeleteProductByIdCommand { get; }
 
+        [ObservableProperty]
+        private int productCount;
+
+        public ICommand NavigateToViewProductPageCommand { get; }
+
         public MyProductViewModel(IProductRepository productRepository, IUserRepository userRepository)
         {
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
 
             DeleteProductByIdCommand = new Command<int>(async (productId) => await DeleteProductByIdAsync(productId));
+
+            NavigateToViewProductPageCommand = new Command(async () =>
+            {
+                await Shell.Current.GoToAsync("ViewProduct");
+            });
         }
 
         public async Task LoadMyProductsAsync()
@@ -41,6 +51,8 @@ namespace ClosetCycle.ViewModels.Seller
                     {
                         Products.Add(product);
                     }
+
+                    ProductCount = Products.Count;
                 }
             }
         }

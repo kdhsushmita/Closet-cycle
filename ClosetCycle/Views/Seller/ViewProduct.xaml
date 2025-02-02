@@ -65,30 +65,17 @@
                                     Text="{Binding Price, StringFormat='${0}'}"
                                     VerticalOptions="Center" />
 
-                                <HorizontalStackLayout
+                                <Image
                                     Grid.Row="0"
                                     Grid.Column="2"
-                                    Spacing="10">
+                                    HeightRequest="18"
+                                    Source="delete.png"
+                                    WidthRequest="20">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteProductByIdCommand}" CommandParameter="{Binding ProductId}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
 
-                                    <Image
-                                        HeightRequest="18"
-                                        Source="edit.png"
-                                        WidthRequest="20">
-                                        <Image.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductByIdCommand}" CommandParameter="{Binding ProductId}" />
-                                        </Image.GestureRecognizers>
-                                    </Image>
-
-                                    <Image
-                                        HeightRequest="18"
-                                        Source="delete.png"
-                                        WidthRequest="20">
-                                        <Image.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteProductByIdCommand}" CommandParameter="{Binding ProductId}" />
-                                        </Image.GestureRecognizers>
-                                    </Image>
-
-                                </HorizontalStackLayout>
                             </Grid>
                         </Frame>
                     </DataTemplate>

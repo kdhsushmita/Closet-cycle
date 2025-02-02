@@ -49,6 +49,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<HomePageViewModel>();
             builder.Services.AddSingleton<OrderReceivedViewModel>();
             builder.Services.AddSingleton<MyProductViewModel>();
+            builder.Services.AddSingleton<SellerStatisticsViewModel>();
 
             //views
             builder.Services.AddTransient<LoginPage>();
