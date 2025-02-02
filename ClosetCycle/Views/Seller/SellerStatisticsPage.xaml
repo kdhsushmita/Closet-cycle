@@ -19,16 +19,18 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <VerticalStackLayout Grid.Row="0" Margin="20,0,0,20">
-                    <Label
+                <VerticalStackLayout
+                    Grid.Row="0"
+                    Margin="20,0,0,20"
+                    Spacing="5">
+                    <!-- <Label
+                        Margin="0,0,0,20"
                         FontAttributes="Bold"
                         FontSize="24"
                         Text="{Binding MyOrders.CurrentDate}"
-                        TextColor="Black" />
-                    <Label
-                        FontSize="18"
-                        Text="Your style,their steal. Everyone wins."
-                        TextColor="Gray" />
+                        TextColor="Black" />-->
+                    <Label FontSize="Large" Text="{Binding MyUserDetails.Username}" />
+                    <Label FontSize="Subtitle" Text="Your style,their steal. Everyone wins." />
                 </VerticalStackLayout>
 
                 <Grid

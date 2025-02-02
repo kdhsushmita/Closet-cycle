@@ -126,7 +126,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             }
         }
 
-        private async void LoadUserData()
+        public async Task LoadUserData()
         {
             try
             {
