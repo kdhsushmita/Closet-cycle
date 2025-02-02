@@ -33,7 +33,7 @@
                     <Image
                         x:Name="SelectedImage"
                         Aspect="AspectFit"
-                        HeightRequest="200"
+                        HeightRequest="150"
                         HorizontalOptions="Center"
                         Source="addproduct_image1.jpg"
                         WidthRequest="250">

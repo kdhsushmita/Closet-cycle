@@ -73,10 +73,21 @@ namespace ClosetCycle.ViewModels.Seller
         [RelayCommand]
         private async Task AddProduct()
         {
-            if (string.IsNullOrEmpty(Name) || Price <= 0)
-            {
-                return;
-            }
+            if (string.IsNullOrEmpty(Name) ||
+                string.IsNullOrEmpty(Condition) ||
+                string.IsNullOrEmpty(Brand) ||  
+                Price <= 0 ||
+                string.IsNullOrEmpty(Description) ||
+                string.IsNullOrEmpty(Category) ||
+                string.IsNullOrEmpty(TargetAudience) ||
+                string.IsNullOrEmpty(ImagePath) ||
+                (!ReturnPolicyYes && !ReturnPolicyNo)) // Ensures at least one return policy is selected
+                    {
+                        await Application.Current.MainPage.DisplayAlert("Validation Error",
+                                                                       "Please fill in all required fields.",
+                                                                       "OK");
+                        return;
+                    }
 
             try
             {
@@ -107,7 +118,7 @@ namespace ClosetCycle.ViewModels.Seller
                     await Application.Current.MainPage.DisplayAlert("Success", "Product added for sale", "OK");
 
                     Name = string.Empty;
-                    brand = string.Empty;
+                    Brand = string.Empty;
                     Condition = string.Empty;
                     Price = 0;
                     Description = string.Empty;
