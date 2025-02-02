@@ -9,8 +9,8 @@
     <ScrollView>
         <Grid
             Margin="20"
-            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
-            RowSpacing="20">
+            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+            RowSpacing="30">
 
             <VerticalStackLayout Grid.Row="0" Spacing="5">
                 <Label FontSize="Large" Text="{Binding Username}" />
@@ -50,8 +50,14 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <CollectionView
+            <Label
                 Grid.Row="3"
+                FontAttributes="Bold"
+                FontSize="Large"
+                Text="Cheap Buys" />
+
+            <CollectionView
+                Grid.Row="4"
                 ItemsSource="{Binding LeastExpensiveProducts}"
                 SelectionMode="None">
                 <CollectionView.ItemsLayout>
@@ -86,12 +92,13 @@
             </CollectionView>
 
             <Label
-                Grid.Row="4"
+                Grid.Row="5"
+                FontAttributes="Bold"
                 FontSize="Large"
-                Text="Trending" />
+                Text="High-Quality Picks" />
 
             <CollectionView
-                Grid.Row="5"
+                Grid.Row="6"
                 EmptyView="No products placed for sale yet."
                 ItemsSource="{Binding FilteredProducts}"
                 SelectionMode="None">
@@ -107,7 +114,7 @@
                             StrokeShape="RoundRectangle 10,10,10,10"
                             VerticalOptions="Start">
 
-                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
+                            <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
                                 <Border StrokeShape="RoundRectangle 10,10,10,10" VerticalOptions="Start">
                                     <Image
                                         Aspect="AspectFill"
@@ -126,7 +133,7 @@
                                     FontAttributes="Bold"
                                     Text="{Binding Name}" />
 
-                                <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:C}'}" />
+                                <Label Grid.Row="2" Text="{Binding Price, StringFormat='Rs {0}'}" />
 
                                 <!-- <Button
                                     Grid.Row="3"
