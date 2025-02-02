@@ -1,5 +1,6 @@
 ﻿using ClosetCycle.Data;
 using ClosetCycle.Models.OrderModel;
+using ClosetCycle.Models.ProductModel;
 using ClosetCycle.Repository.Implementations.OrderImplementation;
 using SQLite;
 using System;
@@ -31,6 +32,12 @@ namespace ClosetCycle.Repository.Interfaces.OrderInterface
                 .ToListAsync();
 
             return orders;
+        }
+
+        public async Task<Order> GetOrderByIdAsync(int orderId)
+        {
+            var order = await _Connection.Table<Order>().FirstOrDefaultAsync(p => p.OrderId == orderId);
+            return order;
         }
     }
 }

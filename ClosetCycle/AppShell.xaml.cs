@@ -17,6 +17,7 @@ namespace ClosetCycle
             Routing.RegisterRoute(nameof(ProfilePage), typeof(ProfilePage));
             Routing.RegisterRoute(nameof(ViewProduct), typeof(ViewProduct));
             Routing.RegisterRoute(nameof(SingleProductDetailPage), typeof(SingleProductDetailPage));
+            Routing.RegisterRoute(nameof(SingleOrderDetailPage), typeof(SingleOrderDetailPage));
         }
     }
 }

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ClosetCycle.Views.Seller.SingleOrderDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Order Detail">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <!--  Product Image  -->
+            <Frame
+                Padding="0"
+                BorderColor="#CCCCCC"
+                CornerRadius="10">
+                <Image
+                    Aspect="AspectFill"
+                    HeightRequest="200"
+                    Source="{Binding SelectedOrder.ImagePath}" />
+            </Frame>
+
+            <!--  Product Details  -->
+            <Frame
+                Padding="15"
+                BorderColor="#CCCCCC"
+                CornerRadius="10">
+                <StackLayout Spacing="5">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="{Binding SelectedOrder.Name}" />
+                    <Label
+                        FontSize="16"
+                        Text="{Binding SelectedOrder.Price, StringFormat='Price: Rs {0}'}"
+                        TextColor="Gray" />
+                    <Label
+                        FontSize="16"
+                        Text="{Binding SelectedOrder.OrderDate, StringFormat='Ordered On: {0:MMMM dd, yyyy}'}"
+                        TextColor="Gray" />
+                </StackLayout>
+            </Frame>
+
+            <!--  Buyer Details  -->
+            <Frame
+                Padding="15"
+                BorderColor="#CCCCCC"
+                CornerRadius="10">
+                <StackLayout Spacing="5">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Buyer Details" />
+                    <Label FontSize="16" Text="{Binding SelectedOrder.BuyerName}" />
+                    <Label
+                        FontSize="16"
+                        Text="{Binding SelectedOrder.BuyerEmail}"
+                        TextColor="Gray" />
+                    <Label
+                        FontSize="16"
+                        Text="{Binding SelectedOrder.BuyerPhone}"
+                        TextColor="Gray" />
+                    <Label
+                        FontSize="16"
+                        Text="{Binding SelectedOrder.BuyerUsername}"
+                        TextColor="Gray" />
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

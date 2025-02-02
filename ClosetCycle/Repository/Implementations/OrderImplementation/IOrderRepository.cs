@@ -1,4 +1,5 @@
 ﻿using ClosetCycle.Models.OrderModel;
+using ClosetCycle.Models.ProductModel;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,5 +12,6 @@ namespace ClosetCycle.Repository.Implementations.OrderImplementation
     {
         Task<int> AddOrderAsync(Order order);
         Task<IEnumerable<Order>> GetOrdersByUserIdAsync(int userId);
+        Task<Order> GetOrderByIdAsync(int orderId);
     }
 }

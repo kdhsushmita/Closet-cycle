@@ -4,6 +4,7 @@ using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
 using ClosetCycle.Repository.Interfaces.OrderInterface;
+using ClosetCycle.Views.Seller;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Maui.Controls;
@@ -30,6 +31,11 @@ namespace ClosetCycle.ViewModels.Seller
 
         public ICommand NavigateToAddProductPageCommand { get; }
 
+        public ICommand GetOrderByIdCommand { get; }
+
+        [ObservableProperty]
+        private Order _SelectedOrder;
+
         public OrderReceivedViewModel(IOrderRepository orderRepository, IUserRepository userRepository,IProductRepository productRepository)
         {
             _OrderRepository = orderRepository;
@@ -42,6 +48,8 @@ namespace ClosetCycle.ViewModels.Seller
             {
                 await Shell.Current.GoToAsync("SellProduct");
             });
+
+            GetOrderByIdCommand = new Command<int>(async (OrderId) => await GetOrderByIdAsync(OrderId));
         }
 
         public async Task LoadOrders()
@@ -63,6 +71,34 @@ namespace ClosetCycle.ViewModels.Seller
                 }
                 OrderCount = Orders.Count;
             }
+        }
+
+        private async Task GetOrderByIdAsync(int OrderId)
+        {
+            try
+            {
+                var result = await _OrderRepository.GetOrderByIdAsync(OrderId);
+                if (result != null)
+                {
+                    _SelectedOrder = result;
+
+                    var navParam = new Dictionary<string, object>
+                    {
+                        { "OrderDetail", result }
+                    };
+
+                    await AppShell.Current.GoToAsync(nameof(SingleOrderDetailPage), navParam);
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("Error", "Order not found.", "OK");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("Error", $"Failed to fetch order details: {ex.Message}", "OK");
+            }
+
         }
 
     }
