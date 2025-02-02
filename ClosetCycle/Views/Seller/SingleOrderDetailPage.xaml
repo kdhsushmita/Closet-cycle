@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ClosetCycle.Views.Seller.SingleOrderDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Order Detail">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <Frame
+                Padding="0"
+                BorderColor="#CCCCCC"
+                CornerRadius="10">
+                <Image
+                    Aspect="AspectFill"
+                    HeightRequest="350"
+                    Source="{Binding SelectedOrder.ImagePath}" />
+            </Frame>
+
+            <Frame
+                Padding="15"
+                BackgroundColor="White"
+                CornerRadius="12"
+                HasShadow="True">
+
+                <StackLayout Spacing="25">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="📦 Order Details"
+                        TextColor="#333" />
+
+                    <Grid
+                        ColumnDefinitions="*, *"
+                        RowDefinitions="Auto, Auto, Auto"
+                        RowSpacing="16">
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="🛍️ Product:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.Name}"
+                            TextColor="#222" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="💰 Price:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.Price, StringFormat='Rs {0}'}"
+                            TextColor="#777" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="📅 Ordered On:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.OrderDate, StringFormat='{0:MMMM dd, yyyy}'}"
+                            TextColor="#777" />
+
+                    </Grid>
+
+                </StackLayout>
+            </Frame>
+
+
+            <Frame
+                Padding="15"
+                BackgroundColor="White"
+                CornerRadius="12"
+                HasShadow="True">
+                <StackLayout Spacing="25">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="🛒 Buyer Details"
+                        TextColor="#333" />
+
+                    <Grid
+                        ColumnDefinitions="*, *"
+                        RowDefinitions="Auto, Auto, Auto, Auto, Auto"
+                        RowSpacing="16">
+
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="📌 Order ID:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.OrderId}"
+                            TextColor="#222" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="👤 Name:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.BuyerName}"
+                            TextColor="#222" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="📧 Email:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.BuyerEmail}"
+                            TextColor="#777" />
+
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="📞 Phone:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.BuyerPhone}"
+                            TextColor="#777" />
+
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            FontSize="16"
+                            Text="🔑 Username:"
+                            TextColor="#555" />
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            FontSize="16"
+                            Text="{Binding SelectedOrder.BuyerUsername}"
+                            TextColor="#777" />
+
+                    </Grid>
+
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

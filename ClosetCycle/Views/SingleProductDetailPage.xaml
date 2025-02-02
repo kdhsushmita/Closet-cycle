@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="ClosetCycle.Views.ProductDetailPage"
+    x:Class="ClosetCycle.Views.SingleProductDetailPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Product Detail">
@@ -101,6 +101,8 @@
 
             <Button
                 BackgroundColor="DarkGreen"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PlaceOrderCommand}"
+                CommandParameter="{Binding SelectedProduct}"
                 CornerRadius="8"
                 HeightRequest="50"
                 HorizontalOptions="FillAndExpand"
@@ -109,6 +111,5 @@
 
         </VerticalStackLayout>
     </ScrollView>
-
 
 </ContentPage>

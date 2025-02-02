@@ -3,6 +3,7 @@ using ClosetCycle.Models.ProductModel;
 using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
+using ClosetCycle.Views;
 using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -53,7 +54,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         private string _productCondition;
 
         [ObservableProperty]
-        private Product _selectedProduct;
+        private Product _SelectedProduct;
 
         public ICommand GetProductByIdCommand { get; }
 
@@ -65,19 +66,37 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
             ProductCondition = "New";
-            GetProductByIdCommand = new Command<int>(OnGetProductById);
+            GetProductByIdCommand = new Command<int>(async (ProductId) => await GetProductByIdAsync(ProductId));
 
             LoadUserData();
-            
         }
 
-        private async void OnGetProductById(int ProductId)
+        private async Task GetProductByIdAsync(int ProductId)
         {
-            var product = await _ProductRepository.GetProductByIdAsync(ProductId);
-            if (product != null)
+            try
             {
-                await Shell.Current.GoToAsync($"ProductDetailPage?ProductId={ProductId}");
+                var result = await _ProductRepository.GetProductByIdAsync(ProductId);
+                if (result != null)
+                {
+                    _SelectedProduct = result;
+
+                    var navParam = new Dictionary<string, object>
+                    {
+                        { "ProductDetail", result }
+                    };
+
+                    await AppShell.Current.GoToAsync(nameof(SingleProductDetailPage), navParam);
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("Error", "Product not found.", "OK");
+                }
             }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
+            }
+
         }
 
         public async Task LoadProductsAsync()
@@ -107,7 +126,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             }
         }
 
-        private async void LoadUserData()
+        public async Task LoadUserData()
         {
             try
             {
@@ -175,9 +194,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         {
             try
             {
-
                 var selectedProduct = tappedList as Product;
-
 
                 if (selectedProduct == null)
                 {
@@ -238,7 +255,6 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         }
 
     }
-
 }
 
 

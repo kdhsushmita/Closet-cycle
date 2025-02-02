@@ -2,6 +2,7 @@
 using ClosetCycle.Repository.Interfaces.Authentication;
 using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,6 +21,12 @@ namespace ClosetCycle.ViewModels.Authentication
 
         [ObservableProperty]
         private string _Password;
+
+        [ObservableProperty]
+        private string _LoggedInUserName;
+
+        [ObservableProperty]
+        private string _LoggedInUserRole;
 
         public Command LoginCommand { get; }
         public ICommand NavigateToRegisterCommand { get; }
@@ -49,6 +56,9 @@ namespace ClosetCycle.ViewModels.Authentication
                 user.IsLoggedIn = true;
                 await _UserRepository.UpdateUserAsync(user);
 
+                LoggedInUserName = user.Name;
+                LoggedInUserRole = user.Role;
+
                 if (user.Role == "Buyer")
                 {
                     await Shell.Current.GoToAsync("//HomePage");
@@ -64,10 +74,27 @@ namespace ClosetCycle.ViewModels.Authentication
             }
         }
 
-
         private async Task NavigateToRegisterAsync()
         {
             await Shell.Current.GoToAsync($"///{nameof(RegisterPage)}");
+        }
+
+        [RelayCommand]
+        public async Task Logout()
+        {
+            bool confirmLogout = await App.Current.MainPage.DisplayAlert("Logout", "Are you sure you want to logout?", "Yes", "No");
+
+            if (confirmLogout)
+            {
+                var loggedInUser = await _UserRepository.GetLoggedInUserAsync();
+                if (loggedInUser != null)
+                {
+                    loggedInUser.IsLoggedIn = false;
+                    await _UserRepository.UpdateUserAsync(loggedInUser);
+                }
+
+                await Shell.Current.GoToAsync($"//{nameof(LoginPage)}");
+            }
         }
     }
 }

@@ -23,7 +23,7 @@
 
             <Label
                 HorizontalOptions="Center"
-                Text="{Binding Name}"
+                Text="{Binding LoggedInUserName}"
                 TextColor="White" />
 
         </VerticalStackLayout>
@@ -32,7 +32,7 @@
             Grid.Row="1"
             Margin="20"
             Spacing="20">
-            <HorizontalStackLayout Spacing="10">
+            <HorizontalStackLayout x:Name="MyOrdersSection" Spacing="10">
                 <Image HeightRequest="25" Source="orders" />
                 <Label FontSize="Medium" Text="My Orders" />
                 <HorizontalStackLayout.GestureRecognizers>
@@ -40,7 +40,10 @@
                 </HorizontalStackLayout.GestureRecognizers>
             </HorizontalStackLayout>
 
-            <Border BackgroundColor="Gray" HeightRequest="1" />
+            <Border
+                x:Name="MyOrdersSectionSeperator"
+                BackgroundColor="Gray"
+                HeightRequest="1" />
 
             <VerticalStackLayout>
                 <HorizontalStackLayout Spacing="10">
@@ -104,14 +107,18 @@
 
         </VerticalStackLayout>
 
-        <Button
+        <Label
             Grid.Row="2"
             BackgroundColor="Transparent"
-            Clicked="OnLogoutClicked"
             FontSize="Medium"
             HorizontalOptions="Center"
             Text="Logout"
-            TextColor="Red" />
+            TextColor="Red">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding LogoutCommand}" />
+            </Label.GestureRecognizers>
+        </Label>
+
     </Grid>
 
 </ContentPage>

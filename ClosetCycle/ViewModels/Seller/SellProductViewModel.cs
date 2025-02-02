@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace ClosetCycle.ViewModels.Seller
 {
-    public partial class DashboardViewModel : ObservableObject
+    public partial class SellProductViewModel : ObservableObject
     {
         private readonly IProductRepository _ProductRepository;
         private readonly IUserRepository _UserRepository;
@@ -54,19 +54,40 @@ namespace ClosetCycle.ViewModels.Seller
         [ObservableProperty]
         private string brand;
 
-        public DashboardViewModel(IProductRepository productRepository, IUserRepository userRepository)
+        public SellProductViewModel(IProductRepository productRepository, IUserRepository userRepository)
         {
             _ProductRepository = productRepository;
             _UserRepository = userRepository;
         }
 
+        partial void OnReturnPolicyYesChanged(bool value)
+        {
+            if (value) ReturnPolicyNo = false; 
+        }
+
+        partial void OnReturnPolicyNoChanged(bool value)
+        {
+            if (value) ReturnPolicyYes = false; 
+        }
+
         [RelayCommand]
         private async Task AddProduct()
         {
-            if (string.IsNullOrEmpty(Name) || Price <= 0)
-            {
-                return;
-            }
+            if (string.IsNullOrEmpty(Name) ||
+                string.IsNullOrEmpty(Condition) ||
+                string.IsNullOrEmpty(Brand) ||  
+                Price <= 0 ||
+                string.IsNullOrEmpty(Description) ||
+                string.IsNullOrEmpty(Category) ||
+                string.IsNullOrEmpty(TargetAudience) ||
+                string.IsNullOrEmpty(ImagePath) ||
+                (!ReturnPolicyYes && !ReturnPolicyNo)) // Ensures at least one return policy is selected
+                    {
+                        await Application.Current.MainPage.DisplayAlert("Validation Error",
+                                                                       "Please fill in all required fields.",
+                                                                       "OK");
+                        return;
+                    }
 
             try
             {
@@ -97,7 +118,7 @@ namespace ClosetCycle.ViewModels.Seller
                     await Application.Current.MainPage.DisplayAlert("Success", "Product added for sale", "OK");
 
                     Name = string.Empty;
-                    brand = string.Empty;
+                    Brand = string.Empty;
                     Condition = string.Empty;
                     Price = 0;
                     Description = string.Empty;
@@ -120,18 +141,5 @@ namespace ClosetCycle.ViewModels.Seller
             }
         }
 
-
-        [RelayCommand]
-        private async void ViewOrders()
-        {
-            try
-            {
-                await Shell.Current.GoToAsync(nameof(OrderReceivedPage));
-            }
-            catch (Exception ex)
-            {
-                await App.Current.MainPage.DisplayAlert("Error", $"Failed to navigate to orders: {ex.Message}", "OK");
-            }
-        }
     }
 }

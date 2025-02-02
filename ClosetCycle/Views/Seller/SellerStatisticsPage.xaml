@@ -2,122 +2,219 @@
     x:Class="ClosetCycle.Views.Seller.SellerStatisticsPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:ClosetCycle.ViewModels.Seller"
-    Title="📶 Order Dashboard">
+    Title="📶 Seller Dashboard"
+    BackgroundColor="#f7f8f9">
 
-    <ContentPage.BindingContext>
-        <vm:SellerStatisticsViewModel />
-    </ContentPage.BindingContext>
-
-    <Grid>
+    <Grid Margin="0,20,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <ScrollView Grid.Row="0">
-            <VerticalStackLayout>
-                <CollectionView Margin="20" ItemsSource="{Binding Orders}">
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
-                    </CollectionView.ItemsLayout>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
 
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Border
-                                Margin="0,10,0,10"
-                                Padding="15"
-                                Stroke="#87A7AC"
-                                StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout
+                    Grid.Row="0"
+                    Margin="20,0,0,20"
+                    Spacing="5">
+                    <!-- <Label
+                        Margin="0,0,0,20"
+                        FontAttributes="Bold"
+                        FontSize="24"
+                        Text="{Binding MyOrders.CurrentDate}"
+                        TextColor="Black" />-->
+                    <Label FontSize="Large" Text="{Binding MyUserDetails.Username}" />
+                    <Label FontSize="Subtitle" Text="Your style,their steal. Everyone wins." />
+                </VerticalStackLayout>
 
-                                <Grid
-                                    ColumnDefinitions="*, Auto,1*"
-                                    ColumnSpacing="15"
-                                    RowDefinitions="Auto, Auto, Auto, Auto, Auto">
+                <Grid
+                    Grid.Row="1"
+                    Margin="20,0,20,35"
+                    Style="{StaticResource StatsLayout}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
-                                    <Image
-                                        Grid.Row="0"
-                                        Grid.RowSpan="5"
-                                        Grid.Column="0"
-                                        Aspect="AspectFill"
-                                        HeightRequest="180"
-                                        HorizontalOptions="Center"
-                                        Source="{Binding ImagePath}"
-                                        VerticalOptions="FillAndExpand"
-                                        WidthRequest="90" />
+                    <!--  Orders  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource CardFrame}">
 
-                                    <Label
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        FontAttributes="Bold"
-                                        FontSize="18"
-                                        Text="{Binding Name}"
-                                        TextColor="Black"
-                                        VerticalTextAlignment="Center" />
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="orders_count.png" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout HorizontalOptions="Start">
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="Orders" />
+                                <Label Style="{StaticResource StatNumberLabel}" Text="{Binding MyOrders.OrderCount}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
 
-                                    <Label
-                                        Grid.Row="1"
-                                        Grid.Column="1"
-                                        FontSize="16"
-                                        Text="{Binding Price, StringFormat='Rs {0}'}"
-                                        TextColor="Gray"
-                                        VerticalTextAlignment="Center" />
+                    <!--  Products  -->
+                    <Frame
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource CardFrame}">
 
-                                    <Label
-                                        Grid.Row="2"
-                                        Grid.Column="1"
-                                        FontSize="16"
-                                        Text="Ordered On :"
-                                        TextColor="Gray"
-                                        VerticalTextAlignment="Center" />
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MyProducts.NavigateToViewProductPageCommand}" />
+                        </Frame.GestureRecognizers>
 
-                                    <Label
-                                        Grid.Row="2"
-                                        Grid.Column="2"
-                                        FontSize="16"
-                                        Text="{Binding OrderDate, StringFormat='{0:MMMM dd, yyyy}'}"
-                                        TextColor="Gray"
-                                        VerticalTextAlignment="Center" />
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="products_count.png" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource StatHeaderLabel}" Text="My Products" />
+                                <Label Style="{StaticResource StatNumberLabel}" Text="{Binding MyProducts.ProductCount}" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Frame>
 
-                                    <Label
-                                        Grid.Row="3"
-                                        Grid.Column="1"
-                                        FontSize="16"
-                                        Text="Ordered By :"
-                                        TextColor="Gray"
-                                        VerticalTextAlignment="Center" />
+                    <!--  Add New Orders  -->
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Padding="10"
+                        Stroke="DarkOrange"
+                        StrokeDashArray="2,2"
+                        StrokeShape="RoundRectangle 10"
+                        StrokeThickness="2">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding MyOrders.NavigateToAddProductPageCommand}" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Style="{StaticResource StatsLayoutHorizontalStack}">
+                            <Image Source="add_new_product.png" Style="{StaticResource StatImage}" />
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource StatAddNewHeaderLabel}" Text="Add New" />
+                                <Label Style="{StaticResource StatProductHeaderLabel}" Text="Product" />
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </Grid>
 
-                                    <Label
-                                        Grid.Row="3"
-                                        Grid.Column="2"
-                                        FontSize="16"
-                                        Text="{Binding BuyerName}"
-                                        TextColor="Black"
-                                        VerticalTextAlignment="Center" />
+                <VerticalStackLayout Grid.Row="2">
+                    <Label
+                        Margin="20,0,0,0"
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        Text="Orders"
+                        TextColor="#333333" />
+                    <CollectionView EmptyView="No orders received yet." ItemsSource="{Binding MyOrders.Orders}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+                        </CollectionView.ItemsLayout>
 
-                                    <Label
-                                        Grid.Row="4"
-                                        Grid.Column="1"
-                                        FontSize="16"
-                                        Text="Contact Details : "
-                                        TextColor="Gray"
-                                        VerticalTextAlignment="Center" />
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame
+                                    Margin="20,20,20,0"
+                                    Padding="15"
+                                    BackgroundColor="#F5F5F5"
+                                    CornerRadius="10"
+                                    HasShadow="True">
 
-                                    <Label
-                                        Grid.Row="4"
-                                        Grid.Column="2"
-                                        FontSize="16"
-                                        Text="{Binding BuyerPhone}"
-                                        TextColor="Black"
-                                        VerticalTextAlignment="Center" />
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MyOrders.GetOrderByIdCommand}" CommandParameter="{Binding OrderId}" />
+                                    </Frame.GestureRecognizers>
 
+                                    <Grid
+                                        ColumnDefinitions="*, Auto,1*"
+                                        ColumnSpacing="15"
+                                        RowDefinitions="Auto, Auto, Auto, Auto, Auto">
 
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </VerticalStackLayout>
+                                        <Image
+                                            Grid.Row="0"
+                                            Grid.RowSpan="5"
+                                            Grid.Column="0"
+                                            Aspect="AspectFill"
+                                            HeightRequest="180"
+                                            HorizontalOptions="Center"
+                                            Source="{Binding ImagePath}"
+                                            VerticalOptions="FillAndExpand"
+                                            WidthRequest="90" />
+
+                                        <Label
+                                            Grid.Row="0"
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontSize="18"
+                                            Text="{Binding Name}"
+                                            TextColor="Black"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="1"
+                                            Grid.Column="1"
+                                            FontSize="16"
+                                            Text="{Binding Price, StringFormat='Rs {0}'}"
+                                            TextColor="Gray"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="2"
+                                            Grid.Column="1"
+                                            FontSize="16"
+                                            Text="Ordered On :"
+                                            TextColor="Gray"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="2"
+                                            Grid.Column="2"
+                                            FontSize="16"
+                                            Text="{Binding OrderDate, StringFormat='{0:MMMM dd, yyyy}'}"
+                                            TextColor="Gray"
+                                            VerticalTextAlignment="Center" />
+
+                                        <!--   <Label
+                                            Grid.Row="3"
+                                            Grid.Column="1"
+                                            FontSize="16"
+                                            Text="Ordered By :"
+                                            TextColor="Gray"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="3"
+                                            Grid.Column="2"
+                                            FontSize="16"
+                                            Text="{Binding BuyerName}"
+                                            TextColor="Black"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="4"
+                                            Grid.Column="1"
+                                            FontSize="16"
+                                            Text="Contact Details : "
+                                            TextColor="Gray"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Row="4"
+                                            Grid.Column="2"
+                                            FontSize="16"
+                                            Text="{Binding BuyerPhone}"
+                                            TextColor="Black"
+                                            VerticalTextAlignment="Center" />-->
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Grid>
         </ScrollView>
 
         <Grid
@@ -129,12 +226,13 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <BoxView
                 Grid.ColumnSpan="2"
                 BackgroundColor="#efefef"
-                HeightRequest="1"
+                HeightRequest="2"
                 HorizontalOptions="FillAndExpand"
                 VerticalOptions="Start" />
 
@@ -145,16 +243,16 @@
                 Spacing="5"
                 VerticalOptions="Center">
                 <VerticalStackLayout.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnSellProductsTapped" />
+                    <TapGestureRecognizer Tapped="OnMyProductsTapped" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Image
-                    HeightRequest="40"
-                    Source="all_products.png"
+                    HeightRequest="30"
+                    Source="myproducts.png"
                     WidthRequest="35" />
                 <Label
                     FontSize="14"
                     HorizontalOptions="Center"
-                    Text="Sell Products" />
+                    Text="My Products" />
             </VerticalStackLayout>
 
             <VerticalStackLayout
@@ -164,10 +262,29 @@
                 Spacing="5"
                 VerticalOptions="Center">
                 <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSellProductsTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Image
+                    HeightRequest="32"
+                    Source="all_products.png"
+                    WidthRequest="45" />
+                <Label
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Text="Sell Products" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Column="2"
+                Padding="0,5"
+                HorizontalOptions="Center"
+                Spacing="5"
+                VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnProfileTapped" />
                 </VerticalStackLayout.GestureRecognizers>
                 <Image
-                    HeightRequest="40"
+                    HeightRequest="30"
                     Source="user.png"
                     WidthRequest="30" />
                 <Label

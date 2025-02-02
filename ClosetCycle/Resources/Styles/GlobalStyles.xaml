@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary
+    x:Class="ClosetCycle.Resources.Styles.GlobalStyles"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--  Stats Layout  -->
+    <Style x:Key="StatsLayout" TargetType="Grid">
+        <Setter Property="RowSpacing" Value="20" />
+        <Setter Property="ColumnSpacing" Value="10" />
+    </Style>
+
+    <Style x:Key="CardFrame" TargetType="Frame">
+        <Setter Property="Padding" Value="15" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HasShadow" Value="True" />
+        <Setter Property="BackgroundColor" Value="#ffffff" />
+        <Setter Property="BorderColor" Value="#E3E3E3" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+    </Style>
+
+    <Style x:Key="StatsLayoutHorizontalStack" TargetType="HorizontalStackLayout">
+        <Setter Property="Spacing" Value="10" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!--  Stat Labels  -->
+    <Style x:Key="StatHeaderLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="#828282" />
+    </Style>
+
+    <Style x:Key="StatNumberLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="Black" />
+    </Style>
+
+    <!--  Stat Image  -->
+    <Style x:Key="StatImage" TargetType="Image">
+        <Setter Property="WidthRequest" Value="28" />
+        <Setter Property="HeightRequest" Value="30" />
+        <Setter Property="Aspect" Value="AspectFit" />
+    </Style>
+
+    <Style x:Key="StatAddNewHeaderLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="DarkOrange" />
+    </Style>
+
+    <Style x:Key="StatProductHeaderLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="DarkOrange" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="20" />
+    </Style>
+
+</ResourceDictionary>
