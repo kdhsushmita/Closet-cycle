@@ -62,6 +62,7 @@ namespace ClosetCycle
             builder.Services.AddTransient<ViewProduct>();
             builder.Services.AddTransient<SingleProductDetailPage>();
             builder.Services.AddTransient<SingleOrderDetailPage>();
+            builder.Services.AddTransient<AllProductsPage>();
 
             return builder.Build();
         }
