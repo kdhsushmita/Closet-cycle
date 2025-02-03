@@ -18,5 +18,8 @@ namespace ClosetCycle.Models.ProductModel
         public bool ReturnPolicyYes { get; set; }
         public bool ReturnPolicyNo { get; set; }
         public int SellerId { get; set; }
+        public string SellerName { get; set; }
+        public int ProductRating { get; set; }
+        public string PaymentOptions { get; set; }
     }
 }

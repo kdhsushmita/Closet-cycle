@@ -58,6 +58,7 @@
 
             <CollectionView
                 Grid.Row="4"
+                EmptyView="No cheap products placed for sale yet."
                 ItemsSource="{Binding LeastExpensiveProducts}"
                 SelectionMode="None">
                 <CollectionView.ItemsLayout>

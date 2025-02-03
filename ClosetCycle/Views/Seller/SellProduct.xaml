@@ -89,6 +89,22 @@
                         Placeholder="Enter product price"
                         Text="{Binding Price}" />
 
+
+                    <Label Text="Product Rating" />
+
+                    <Slider
+                        Maximum="5"
+                        MaximumTrackColor="LightGray"
+                        Minimum="1"
+                        MinimumTrackColor="Gold"
+                        ThumbColor="Gold"
+                        Value="{Binding ProductRating}" />
+
+                    <Label
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        Text="{Binding ProductRating, StringFormat='Rating: {0}'}" />
+
                     <Label Text="Description" />
                     <Editor
                         HeightRequest="120"
@@ -102,6 +118,16 @@
                             <x:String>Teenagers</x:String>
                             <x:String>Kids</x:String>
                             <x:String>Unisex</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Payment Options" />
+                    <Picker Title="Select a payment option" SelectedItem="{Binding PaymentOptions}">
+                        <Picker.Items>
+                            <x:String>Cash on Delivery</x:String>
+                            <x:String>Credit Card</x:String>
+                            <x:String>Debit Card</x:String>
+                            <x:String>Online Payment</x:String>
                         </Picker.Items>
                     </Picker>
 
