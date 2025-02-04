@@ -43,6 +43,7 @@ namespace ClosetCycle.Data
             await _Connection.CreateTableAsync<Product>();
             await _Connection.CreateTableAsync<Order>();
             await _Connection.CreateTableAsync<CategoryModel>();
+            await _Connection.CreateTableAsync<FavoriteModel>();
         }
 
     }

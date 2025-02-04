@@ -40,7 +40,7 @@
             <ShellContent ContentTemplate="{DataTemplate buyer:AllProductsPage}" Route="AllProductsPage" />
         </Tab>
         <Tab Title="Favorites" Icon="wishlist">
-            <ShellContent ContentTemplate="{DataTemplate buyer:HomePage}" />
+            <ShellContent ContentTemplate="{DataTemplate buyer:FavouriteProductPage}" Route="FavouriteProductPage" />
         </Tab>
         <Tab Title="Profile" Icon="user">
             <ShellContent ContentTemplate="{DataTemplate buyer:ProfilePage}" Route="ProfilePage" />

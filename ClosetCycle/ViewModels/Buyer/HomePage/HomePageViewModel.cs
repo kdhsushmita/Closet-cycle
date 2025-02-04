@@ -161,6 +161,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 FilteredProducts.Add(product);  // Update the collection
             }
         }
+        
         public async Task LoadCategoriesAsync()
         {
             try

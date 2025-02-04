@@ -1,5 +1,7 @@
 ﻿using SQLite;
 using System;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace ClosetCycle.Models.ProductModel
 {
@@ -21,5 +23,7 @@ namespace ClosetCycle.Models.ProductModel
         public string SellerName { get; set; }
         public int ProductRating { get; set; }
         public string PaymentOptions { get; set; }
+        public bool IsFavorite { get; set; }
+
     }
 }
