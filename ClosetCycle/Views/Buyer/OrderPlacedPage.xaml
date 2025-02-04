@@ -8,7 +8,7 @@
     <ScrollView>
         <CollectionView
             Margin="20"
-            EmptyView="No orders received yet."
+            EmptyView="No orders placed yet."
             ItemsSource="{Binding Orders}">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />

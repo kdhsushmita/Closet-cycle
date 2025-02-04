@@ -27,6 +27,7 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
 
             try
             {
+                product.FavoriteImagePath = "heart.png";
                 return await _Connection.InsertAsync(product);
             }
             catch (Exception ex)
@@ -85,7 +86,21 @@ namespace ClosetCycle.Repository.Interfaces.ProductInterface
             }
             return 0; 
         }
-    
-        
+
+        public async Task<int> UpdateProductAsync(Product product)
+        {
+            if (product == null)
+                throw new ArgumentNullException(nameof(product));
+
+            try
+            {
+                return await _Connection.UpdateAsync(product);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("Failed to update the product in the database.", ex);
+            }
+        }
+
     }
 }

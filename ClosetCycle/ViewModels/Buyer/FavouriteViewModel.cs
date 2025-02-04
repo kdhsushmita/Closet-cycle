@@ -16,15 +16,20 @@ namespace ClosetCycle.ViewModels.Buyer
     {
         private readonly IFavoriteRepository _FavouriteRepository;
         private readonly IUserRepository _UserRepository;
+        private readonly IProductRepository _ProductRepository;
+
+        //[ObservableProperty]
+        //private string _favoriteImageSource = "heart2.png";  // Default image
 
         public ObservableCollection<FavoriteModel> FavoriteProducts { get; set; } = new ObservableCollection<FavoriteModel>();
 
         public IAsyncRelayCommand<Product> ToggleFavoriteCommand { get; }
 
-        public FavouriteViewModel(IFavoriteRepository favouriteRepository, IUserRepository userRepository)
+        public FavouriteViewModel(IFavoriteRepository favouriteRepository, IUserRepository userRepository, IProductRepository productRepository)
         {
             _FavouriteRepository = favouriteRepository;
             _UserRepository = userRepository;
+            _ProductRepository = productRepository;
             ToggleFavoriteCommand = new AsyncRelayCommand<Product>(ToggleFavorite);
         }
 
@@ -64,14 +69,15 @@ namespace ClosetCycle.ViewModels.Buyer
                 {
                     FavoriteProducts.Remove(itemToRemove);
                 }
+                product.FavoriteImagePath = "heart.png";
+                await _ProductRepository.UpdateProductAsync(product);
 
                 await Application.Current.MainPage.DisplayAlert(
                      "Product Removed",
                      $"{product.Name} has been removed from your favorites!",
                      "OK"
                  );
-
-            }   
+            }
             else
             {
                 var newFavorite = new FavoriteModel
@@ -86,6 +92,9 @@ namespace ClosetCycle.ViewModels.Buyer
                 await _FavouriteRepository.AddToFavoritesAsync(newFavorite);
                 FavoriteProducts.Add(newFavorite);
 
+                product.FavoriteImagePath = "heart2.png";
+                await _ProductRepository.UpdateProductAsync(product);
+
                 await Application.Current.MainPage.DisplayAlert(
                     "Product Added",
                     $"{product.Name} has been added to your favorites!",
@@ -93,6 +102,7 @@ namespace ClosetCycle.ViewModels.Buyer
                 );
             }
         }
+
     }
 
 }

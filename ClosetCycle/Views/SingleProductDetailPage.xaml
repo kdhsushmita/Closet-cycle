@@ -18,12 +18,13 @@
                         Source="{Binding MyProducts.SelectedProduct.ImagePath}" />
 
                     <ImageButton
+                        x:Name="ImgBtnFavorite"
                         Margin="280,15,0,0"
                         Command="{Binding MyFavourites.ToggleFavoriteCommand}"
                         CommandParameter="{Binding MyProducts.SelectedProduct}"
                         HeightRequest="25"
                         HorizontalOptions="Center"
-                        Source="heart2.png"
+                        Source="{Binding MyProducts.SelectedProduct.FavoriteImagePath}"
                         VerticalOptions="Start"
                         WidthRequest="25"
                         ZIndex="1" />
