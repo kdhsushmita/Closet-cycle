@@ -39,7 +39,11 @@
                                     Aspect="AspectFill"
                                     HeightRequest="80"
                                     Source="{Binding CategoryImagePath}"
-                                    WidthRequest="80" />
+                                    WidthRequest="80">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.GetProductsByCategoryCommand}" CommandParameter="{Binding CategoryName}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
                             </Border>
                             <Label
                                 FontSize="Small"
