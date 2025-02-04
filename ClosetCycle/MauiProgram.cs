@@ -14,6 +14,7 @@ using ClosetCycle.ViewModels.Buyer.HomePage;
 using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Interfaces.OrderInterface;
 using ClosetCycle.Views;
+using ClosetCycle.ViewModels.Buyer;
 
 namespace ClosetCycle
 {
@@ -41,6 +42,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<IUserRepository, UserRepository>();
             builder.Services.AddSingleton<IProductRepository, ProductRepository>();
             builder.Services.AddSingleton<IOrderRepository, OrderRepository>();
+            builder.Services.AddSingleton<IFavoriteRepository, FavouriteRepository>();
 
             //view model
             builder.Services.AddSingleton<RegisterViewModel>();
@@ -50,6 +52,7 @@ namespace ClosetCycle
             builder.Services.AddSingleton<OrderReceivedViewModel>();
             builder.Services.AddSingleton<MyProductViewModel>();
             builder.Services.AddSingleton<SellerStatisticsViewModel>();
+            builder.Services.AddSingleton<FavouriteViewModel>();
 
             //views
             builder.Services.AddTransient<LoginPage>();
@@ -62,6 +65,8 @@ namespace ClosetCycle
             builder.Services.AddTransient<ViewProduct>();
             builder.Services.AddTransient<SingleProductDetailPage>();
             builder.Services.AddTransient<SingleOrderDetailPage>();
+            builder.Services.AddTransient<AllProductsPage>();
+            builder.Services.AddTransient<FavouriteProductPage>();
 
             return builder.Build();
         }

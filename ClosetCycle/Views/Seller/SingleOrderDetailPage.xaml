@@ -14,7 +14,7 @@
                 CornerRadius="10">
                 <Image
                     Aspect="AspectFill"
-                    HeightRequest="350"
+                    HeightRequest="400"
                     Source="{Binding SelectedOrder.ImagePath}" />
             </Frame>
 

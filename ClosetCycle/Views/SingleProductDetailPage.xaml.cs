@@ -1,15 +1,20 @@
+using ClosetCycle.ViewModels.Buyer;
 using ClosetCycle.ViewModels.Buyer.HomePage;
 
 namespace ClosetCycle.Views;
 
 public partial class SingleProductDetailPage : ContentPage
 {
-    private readonly HomePageViewModel _ViewModel;
-    public SingleProductDetailPage(HomePageViewModel viewModel)
+    private readonly HomePageViewModel _homeViewModel;
+    private readonly FavouriteViewModel _favouriteViewModel;
+
+    public SingleProductDetailPage(HomePageViewModel homeViewModel, FavouriteViewModel favouriteViewModel)
     {
         InitializeComponent();
-        BindingContext = viewModel;
-        _ViewModel = viewModel;
+        _homeViewModel = homeViewModel;
+        _favouriteViewModel = favouriteViewModel;
+
+        BindingContext = this;
     }
 
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
@@ -25,5 +30,8 @@ public partial class SingleProductDetailPage : ContentPage
 
         Shell.SetTabBarIsVisible(this, true);
     }
+    
+    public HomePageViewModel MyProducts => _homeViewModel;
+    public FavouriteViewModel MyFavourites => _favouriteViewModel;
 
 }

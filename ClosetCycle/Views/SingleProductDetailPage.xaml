@@ -6,51 +6,91 @@
     Title="Product Detail">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
-            <Frame CornerRadius="10" HasShadow="True">
-                <Image
-                    Aspect="AspectFill"
-                    HeightRequest="250"
-                    Source="{Binding SelectedProduct.ImagePath}"
-                    WidthRequest="350" />
+        <VerticalStackLayout Padding="20,10,20,20" Spacing="15">
+            <Frame
+                Padding="0"
+                BorderColor="#CCCCCC"
+                CornerRadius="10">
+                <Grid>
+                    <Image
+                        Aspect="AspectFill"
+                        HeightRequest="400"
+                        Source="{Binding MyProducts.SelectedProduct.ImagePath}" />
+
+                    <ImageButton
+                        Margin="280,15,0,0"
+                        Command="{Binding MyFavourites.ToggleFavoriteCommand}"
+                        CommandParameter="{Binding MyProducts.SelectedProduct}"
+                        HeightRequest="25"
+                        HorizontalOptions="Center"
+                        Source="heart2.png"
+                        VerticalOptions="Start"
+                        WidthRequest="25"
+                        ZIndex="1" />
+
+                </Grid>
             </Frame>
 
-
             <Label
+                FontAttributes="Bold"
                 FontSize="24"
-                HorizontalOptions="Center"
-                Text="{Binding SelectedProduct.Name}"
-                VerticalOptions="Start" />
+                Text="{Binding MyProducts.SelectedProduct.Name}" />
 
-            <Label
-                FontSize="18"
-                HorizontalOptions="Center"
-                Text="{Binding SelectedProduct.Brand}"
-                TextColor="Gray" />
 
-            <Label
-                FontSize="18"
-                HorizontalOptions="Center"
-                Text="{Binding SelectedProduct.Category}"
-                TextColor="Gray" />
 
             <Label
                 FontAttributes="Bold"
                 FontSize="22"
-                HorizontalOptions="Center"
-                Text="{Binding SelectedProduct.Price, StringFormat='Rs {0:N2}'}"
-                TextColor="Green" />
+                Text="{Binding MyProducts.SelectedProduct.Price, StringFormat='Rs {0:N2}'}"
+                TextColor="Orange" />
 
-            <Frame
-                Padding="5"
-                BackgroundColor="#f5f5f5"
-                CornerRadius="8">
+            <HorizontalStackLayout Spacing="5">
                 <Label
-                    FontSize="16"
-                    HorizontalOptions="Center"
-                    Text="{Binding SelectedProduct.Condition}"
-                    TextColor="Black" />
-            </Frame>
+                    FontSize="18"
+                    Text="Category:"
+                    TextColor="Gray" />
+                <Label
+                    FontSize="18"
+                    Text="{Binding MyProducts.SelectedProduct.Category}"
+                    TextColor="CadetBlue" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="5">
+                <Label
+                    FontSize="18"
+                    Text="Brand:"
+                    TextColor="Gray" />
+                <Label
+                    FontSize="18"
+                    Text="{Binding MyProducts.SelectedProduct.Brand}"
+                    TextColor="CadetBlue" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="5">
+                <Label
+                    FontSize="18"
+                    Text="Condition:"
+                    TextColor="Gray" />
+                <Label
+                    FontSize="18"
+                    Text="{Binding MyProducts.SelectedProduct.Condition}"
+                    TextColor="CadetBlue" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="5">
+                <Label
+                    FontSize="18"
+                    Text="Quality ★★★★★ -"
+                    TextColor="Gold" />
+                <Label
+                    FontSize="18"
+                    Text="{Binding MyProducts.SelectedProduct.ProductRating}"
+                    TextColor="CadetBlue" />
+                <Label
+                    FontSize="18"
+                    Text="/5"
+                    TextColor="CadetBlue" />
+            </HorizontalStackLayout>
 
             <Frame
                 Padding="10"
@@ -58,51 +98,78 @@
                 CornerRadius="8">
                 <Label
                     FontSize="14"
-                    Text="{Binding SelectedProduct.Description}"
+                    Text="{Binding MyProducts.SelectedProduct.Description}"
                     TextColor="Gray" />
             </Frame>
 
-            <Label
-                FontAttributes="Bold"
-                FontSize="16"
-                Text="Target Audience: "
-                TextColor="Black" />
-            <Label
-                FontSize="16"
-                Text="{Binding SelectedProduct.TargetAudience}"
-                TextColor="Gray" />
-
-            <Label
-                FontAttributes="Bold"
-                FontSize="16"
-                Text="Return Policy:"
-                TextColor="Black" />
-            <Label
-                FontSize="16"
-                IsVisible="{Binding SelectedProduct.ReturnPolicyYes}"
-                Text="Return available"
-                TextColor="Green" />
-            <Label
-                FontSize="16"
-                IsVisible="{Binding SelectedProduct.ReturnPolicyNo}"
-                Text="No returns"
-                TextColor="Red" />
-
-            <Frame
-                Padding="10"
-                BackgroundColor="#f3f3f3"
-                CornerRadius="8">
+            <HorizontalStackLayout>
                 <Label
                     FontAttributes="Bold"
                     FontSize="16"
-                    Text="Seller Information"
+                    Text="Target Audience:  "
                     TextColor="Black" />
-            </Frame>
+                <Label
+                    FontSize="16"
+                    Text="{Binding MyProducts.SelectedProduct.TargetAudience}"
+                    TextColor="Gray" />
+            </HorizontalStackLayout>
+
+
+            <VerticalStackLayout Padding="10" BackgroundColor="#f5f5f5">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="Payment Options 💸" />
+                <!--   <Label
+                    FontSize="14"
+                    Text="Standard Delivery: Rs. 100 | Arrives by 5-6 Feb"
+                    TextColor="Gray" />-->
+                <HorizontalStackLayout Spacing="5">
+                    <Label
+                        FontSize="14"
+                        Text="{Binding MyProducts.SelectedProduct.PaymentOptions}"
+                        TextColor="Black" />
+                    <Label
+                        FontSize="14"
+                        Text="Available"
+                        TextColor="Black" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Padding="10" BackgroundColor="#f9f9f9">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="Return Policy 🔄" />
+                <Label
+                    FontSize="16"
+                    IsVisible="{Binding MyProducts.SelectedProduct.ReturnPolicyYes}"
+                    Text="Return available"
+                    TextColor="Green" />
+                <Label
+                    FontSize="16"
+                    IsVisible="{Binding MyProducts.SelectedProduct.ReturnPolicyNo}"
+                    Text="No returns"
+                    TextColor="Red" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Padding="10" BackgroundColor="#f9f9f9">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    Text="Sold by - "
+                    TextColor="Grey" />
+                <Label
+                    FontSize="16"
+                    Text="{Binding MyProducts.SelectedProduct.SellerName}"
+                    TextColor="Black" />
+            </HorizontalStackLayout>
 
             <Button
-                BackgroundColor="DarkGreen"
-                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PlaceOrderCommand}"
-                CommandParameter="{Binding SelectedProduct}"
+                Grid.Column="0"
+                BackgroundColor="DarkOrange"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MyProducts.PlaceOrderCommand}"
+                CommandParameter="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.MyProducts.SelectedProduct}"
                 CornerRadius="8"
                 HeightRequest="50"
                 HorizontalOptions="FillAndExpand"
@@ -111,5 +178,4 @@
 
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

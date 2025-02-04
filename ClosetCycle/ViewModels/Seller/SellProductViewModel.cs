@@ -54,6 +54,12 @@ namespace ClosetCycle.ViewModels.Seller
         [ObservableProperty]
         private string brand;
 
+        [ObservableProperty]
+        private string paymentOptions;
+
+        [ObservableProperty]
+        private int productRating;
+
         public SellProductViewModel(IProductRepository productRepository, IUserRepository userRepository)
         {
             _ProductRepository = productRepository;
@@ -106,7 +112,10 @@ namespace ClosetCycle.ViewModels.Seller
                     ReturnPolicyYes = ReturnPolicyYes,  
                     ReturnPolicyNo = ReturnPolicyNo,   
                     ImagePath = ImagePath,          
-                    SellerId = loggedInUser.Id       
+                    SellerId = loggedInUser.Id,
+                    SellerName = loggedInUser.Name,
+                    PaymentOptions = PaymentOptions,
+                    ProductRating = ProductRating
                 };
 
                 int result = await _ProductRepository.AddProduct(newProduct);
@@ -124,10 +133,12 @@ namespace ClosetCycle.ViewModels.Seller
                     Description = string.Empty;
                     Category = string.Empty;
                     TargetAudience = string.Empty;
-                   // Warranty = string.Empty;
+                    PaymentOptions = string.Empty;
+                    // Warranty = string.Empty;
                     ReturnPolicyYes = false;
                     ReturnPolicyNo = false;
-                    ImagePath = string.Empty;  
+                    ImagePath = string.Empty;
+                    ProductRating = 0;
                 }
                 else
                 {
