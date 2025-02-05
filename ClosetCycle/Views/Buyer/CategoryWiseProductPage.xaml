@@ -37,7 +37,7 @@
                         <Label
                             Grid.Row="1"
                             FontAttributes="Bold"
-                            Text="{Binding Category}" />
+                            Text="{Binding Name}" />
 
                         <Label Grid.Row="2" Text="{Binding Price, StringFormat='Rs {0}'}" />
                     </Grid>
