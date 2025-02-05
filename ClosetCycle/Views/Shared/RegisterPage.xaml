@@ -35,7 +35,10 @@
 
                     <Entry Placeholder="Phone" Text="{Binding Phone}" />
 
-                    <Entry Placeholder="Password" Text="{Binding Password}" />
+                    <Entry
+                        IsPassword="True"
+                        Placeholder="Password"
+                        Text="{Binding Password}" />
 
                     <Picker Title="Select Role" SelectedItem="{Binding Role}">
                         <Picker.Items>
