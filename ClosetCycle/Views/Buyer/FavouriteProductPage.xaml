@@ -5,10 +5,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="Favourite Products">
 
-    <CollectionView
-        Margin="10"
-        EmptyView="No products in favourites yet."
-        ItemsSource="{Binding MyFavourites.FavoriteProducts}">
+    <CollectionView Margin="10" ItemsSource="{Binding MyFavourites.FavoriteProducts}">
+
+        <CollectionView.EmptyView>
+            <Label
+                HorizontalOptions="Center"
+                Text="No products in favourites yet."
+                VerticalOptions="Center" />
+        </CollectionView.EmptyView>
 
         <CollectionView.ItemsLayout>
             <GridItemsLayout

@@ -1,11 +1,12 @@
-﻿using SQLite;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using SQLite;
 using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 namespace ClosetCycle.Models.ProductModel
 {
-    public class Product
+    public partial class Product : ObservableObject
     {
         [PrimaryKey, AutoIncrement]
         public int ProductId { get; set; }
@@ -25,5 +26,7 @@ namespace ClosetCycle.Models.ProductModel
         public string PaymentOptions { get; set; }
         public bool IsFavorite { get; set; }
 
+        [ObservableProperty]
+        private string favoriteImagePath = "heart.png"; //Observable if the image changes at runtime
     }
 }

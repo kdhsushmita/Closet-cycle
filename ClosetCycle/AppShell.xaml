@@ -15,9 +15,9 @@
         <toolkit:StatusBarBehavior StatusBarColor="{StaticResource Primary}" />
     </Shell.Behaviors>
 
-    <ShellContent ContentTemplate="{DataTemplate shared:RegisterPage}" Route="RegisterPage" />
-
     <ShellContent ContentTemplate="{DataTemplate shared:LoginPage}" Route="LoginPage" />
+
+    <ShellContent ContentTemplate="{DataTemplate shared:RegisterPage}" Route="RegisterPage" />
 
     <ShellContent ContentTemplate="{DataTemplate buyer:OrderPlacedPage}" Route="OrderPlacedPage" />
 
@@ -31,6 +31,7 @@
 
     <ShellContent ContentTemplate="{DataTemplate seller:SingleOrderDetailPage}" Route="SingleOrderDetailPage" />
 
+    <ShellContent ContentTemplate="{DataTemplate buyer:CategoryWiseProductPage}" Route=" CategoryWiseProductPage" />
 
     <TabBar>
         <Tab Title="Home" Icon="homeicon">

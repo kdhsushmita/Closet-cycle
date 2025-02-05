@@ -52,7 +52,8 @@
                             <x:String>Shorts</x:String>
                             <x:String>Jackets</x:String>
                             <x:String>Sweaters</x:String>
-                            <x:String>Activewear</x:String>
+                            <x:String>Shoes</x:String>
+                            <x:String>Others</x:String>
                         </Picker.Items>
                     </Picker>
 
@@ -80,17 +81,8 @@
                             IsChecked="{Binding Condition, Mode=TwoWay}" />
                     </StackLayout>-->
 
-                    <Label Text="Brand" />
-                    <Entry Placeholder="Enter brand name" Text="{Binding Brand}" />
 
-                    <Label Text="Price" />
-                    <Entry
-                        Keyboard="Numeric"
-                        Placeholder="Enter product price"
-                        Text="{Binding Price}" />
-
-
-                    <Label Text="Product Rating" />
+                    <Label Text="Mark the quality of your product (1-5)" />
 
                     <Slider
                         Maximum="5"
@@ -103,7 +95,16 @@
                     <Label
                         FontAttributes="Bold"
                         HorizontalOptions="Center"
-                        Text="{Binding ProductRating, StringFormat='Rating: {0}'}" />
+                        Text="{Binding ProductRating, StringFormat='Quality Scale: {0}'}" />
+
+                    <Label Text="Price" />
+                    <Entry
+                        Keyboard="Numeric"
+                        Placeholder="Enter product price"
+                        Text="{Binding Price}" />
+
+                    <Label Text="Brand" />
+                    <Entry Placeholder="Enter brand name" Text="{Binding Brand}" />
 
                     <Label Text="Description" />
                     <Editor
@@ -122,14 +123,29 @@
                     </Picker>
 
                     <Label Text="Payment Options" />
-                    <Picker Title="Select a payment option" SelectedItem="{Binding PaymentOptions}">
-                        <Picker.Items>
-                            <x:String>Cash on Delivery</x:String>
-                            <x:String>Credit Card</x:String>
-                            <x:String>Debit Card</x:String>
-                            <x:String>Online Payment</x:String>
-                        </Picker.Items>
-                    </Picker>
+
+                    <StackLayout>
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="chkCashOnDelivery" IsChecked="{Binding IsCashOnDeliverySelected}" />
+                            <Label Text="Cash on Delivery" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="chkCreditCard" IsChecked="{Binding IsCreditCardSelected}" />
+                            <Label Text="Credit Card" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="chkDebitCard" IsChecked="{Binding IsDebitCardSelected}" />
+                            <Label Text="Debit Card" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <HorizontalStackLayout>
+                            <CheckBox x:Name="chkOnlinePayment" IsChecked="{Binding IsOnlinePaymentSelected}" />
+                            <Label Text="Online Payment" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </StackLayout>
+
 
                     <!--   <Label Text="Warranty Details" />
                     <StackLayout>

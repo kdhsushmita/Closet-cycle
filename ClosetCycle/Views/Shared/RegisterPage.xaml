@@ -37,7 +37,13 @@
 
                     <Entry Placeholder="Password" Text="{Binding Password}" />
 
-                    <Entry Placeholder="Role" Text="{Binding Role}" />
+                    <Picker Title="Select Role" SelectedItem="{Binding Role}">
+                        <Picker.Items>
+                            <x:String>Buyer</x:String>
+                            <x:String>Seller</x:String>
+                        </Picker.Items>
+                    </Picker>
+
                 </VerticalStackLayout>
             </Frame>
 

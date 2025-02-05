@@ -4,6 +4,7 @@ using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Implementations.ProductImplementation;
 using ClosetCycle.Repository.Interfaces.Authentication;
 using ClosetCycle.Views;
+using ClosetCycle.Views.Buyer;
 using ClosetCycle.Views.Shared;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -32,16 +33,15 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         
         private readonly Dictionary<string, string> _categoryImages = new Dictionary<string, string>
         {
-            { "Activewear", "product1.svg" },
+            { "Others", "product1.svg" },
             { "Skirts", "skirts.jfif" },
-            { "Bags", "product1.svg" },
-            { "Accessories", "product1.svg" },
             { "Dresses", "dress.PNG" },
             { "Tops", "top.PNG" },
-            { "Jeans", "product1.svg" },
+            { "Jeans", "jeans.jfif" },
             { "Shorts", "shorts" },
-            { "Jackets", "product1.svg" },
-            { "Sweaters", "cardigan" }
+            { "Jackets", "jacket.png" },
+            { "Sweaters", "cardigan" },
+            { "Shoes", "shoes1.jfif" }
         };
 
         [ObservableProperty]
@@ -56,9 +56,13 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         [ObservableProperty]
         private Product _SelectedProduct;
 
-        public ICommand GetProductByIdCommand { get; }
+        //[ObservableProperty]
+        //private ObservableCollection<Product> productsByCategory;
+        public ObservableCollection<Product> ProductsByCategory { get; set; } = new ObservableCollection<Product>();
+        public IAsyncRelayCommand<string> GetProductsByCategoryCommand { get; }
 
         public ObservableCollection<Product> FilteredProducts { get; set; } = new ObservableCollection<Product>();
+        public ICommand GetProductByIdCommand { get; }
 
         public HomePageViewModel(IOrderRepository orderRepository, IProductRepository productRepository, IUserRepository userRepository)
         {
@@ -67,6 +71,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             _UserRepository = userRepository;
             ProductCondition = "New";
             GetProductByIdCommand = new Command<int>(async (ProductId) => await GetProductByIdAsync(ProductId));
+            GetProductsByCategoryCommand = new AsyncRelayCommand<string>(GetProductsByCategoryAsync);
 
             LoadUserData();
         }
@@ -189,7 +194,30 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 Console.WriteLine($"Error loading categories: {ex.Message}");
             }
         }
-       
+
+        private async Task GetProductsByCategoryAsync(string category)
+        {
+            try
+            {
+                var result = await _ProductRepository.GetProductsByCategoryAsync(category);
+
+                if (result != null && result.Count > 0)
+                {
+                    ProductsByCategory = new ObservableCollection<Product>(result);
+
+                    await AppShell.Current.GoToAsync(nameof(CategoryWiseProductPage));
+                }
+                else
+                {
+                    await Shell.Current.DisplayAlert("No Products", $"No products found for {category}", "OK");
+                }
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("Error", $"Failed to fetch product details: {ex.Message}", "OK");
+            }
+        }
+
         [RelayCommand]
         async Task PlaceOrder(object tappedList)
         {
@@ -255,6 +283,7 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
             }
         }
 
+   
     }
 }
 
