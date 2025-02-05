@@ -5,10 +5,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="All Products">
 
-    <CollectionView
-        Margin="10"
-        EmptyView="No products yet."
-        ItemsSource="{Binding Products}">
+    <CollectionView Margin="10" ItemsSource="{Binding Products}">
+
+        <CollectionView.EmptyView>
+            <Label
+                HorizontalOptions="Center"
+                Text="No products for sale yet."
+                VerticalOptions="Center" />
+        </CollectionView.EmptyView>
 
         <CollectionView.ItemsLayout>
             <GridItemsLayout

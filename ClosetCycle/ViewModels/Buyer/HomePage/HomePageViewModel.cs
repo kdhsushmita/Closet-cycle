@@ -140,7 +140,6 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                 {
                     Username = $"Hi {user.Username}";
                     Name = user.Name;
-
                 }
                 else
                 {
@@ -265,16 +264,10 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
                     OrderDate = DateTime.UtcNow,
                 };
 
-                var orderDetails = $"Order placed successfully! \n\n" +
-                       $"Product: {selectedProduct.Name} \n" +
-                       $"Seller: {seller.Name} \n" +
-                       $"Buyer: {buyer.Username} \n" +
-                       $"Order Date: {order.OrderDate:yyyy-MM-dd HH:mm:ss}";
-
 
                 await _OrderRepository.AddOrderAsync(order);
 
-                await App.Current.MainPage.DisplayAlert("Success, Order Summary", orderDetails, "OK");
+                await App.Current.MainPage.DisplayAlert("Success", "Order placed successfully!", "OK");
 
             }
             catch (Exception ex)

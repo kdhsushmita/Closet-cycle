@@ -46,7 +46,6 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <!--  Orders  -->
                     <Frame
                         Grid.Row="0"
                         Grid.Column="0"
@@ -61,7 +60,6 @@
                         </HorizontalStackLayout>
                     </Frame>
 
-                    <!--  Products  -->
                     <Frame
                         Grid.Row="0"
                         Grid.Column="1"
@@ -80,7 +78,6 @@
                         </HorizontalStackLayout>
                     </Frame>
 
-                    <!--  Add New Orders  -->
                     <Border
                         Grid.Row="1"
                         Grid.Column="0"
