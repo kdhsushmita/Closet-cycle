@@ -22,11 +22,11 @@
                         Margin="280,15,0,0"
                         Command="{Binding MyFavourites.ToggleFavoriteCommand}"
                         CommandParameter="{Binding MyProducts.SelectedProduct}"
-                        HeightRequest="25"
+                        HeightRequest="35"
                         HorizontalOptions="Center"
                         Source="{Binding MyProducts.SelectedProduct.FavoriteImagePath}"
                         VerticalOptions="Start"
-                        WidthRequest="25"
+                        WidthRequest="35"
                         ZIndex="1" />
 
                 </Grid>
@@ -36,8 +36,6 @@
                 FontAttributes="Bold"
                 FontSize="24"
                 Text="{Binding MyProducts.SelectedProduct.Name}" />
-
-
 
             <Label
                 FontAttributes="Bold"
@@ -81,7 +79,7 @@
             <HorizontalStackLayout Spacing="5">
                 <Label
                     FontSize="18"
-                    Text="Quality ★★★★★ -"
+                    Text="Quality -"
                     TextColor="Gold" />
                 <Label
                     FontSize="18"
@@ -121,21 +119,16 @@
                     FontAttributes="Bold"
                     FontSize="16"
                     Text="Payment Options 💸" />
-                <!--   <Label
+
+                <Label
                     FontSize="14"
-                    Text="Standard Delivery: Rs. 100 | Arrives by 5-6 Feb"
-                    TextColor="Gray" />-->
-                <HorizontalStackLayout Spacing="5">
-                    <Label
-                        FontSize="14"
-                        Text="{Binding MyProducts.SelectedProduct.PaymentOptions}"
-                        TextColor="Black" />
-                    <Label
-                        FontSize="14"
-                        Text="Available"
-                        TextColor="Black" />
-                </HorizontalStackLayout>
+                    LineBreakMode="WordWrap"
+                    MaxLines="3"
+                    Text="{Binding MyProducts.SelectedProduct.PaymentOptions}"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
             </VerticalStackLayout>
+
 
             <VerticalStackLayout Padding="10" BackgroundColor="#f9f9f9">
                 <Label

@@ -55,7 +55,16 @@ namespace ClosetCycle.ViewModels.Seller
         private string brand;
 
         [ObservableProperty]
-        private string paymentOptions;
+        private bool isCashOnDeliverySelected;
+
+        [ObservableProperty]
+        private bool isCreditCardSelected;
+
+        [ObservableProperty]
+        private bool isDebitCardSelected;
+
+        [ObservableProperty]
+        private bool isOnlinePaymentSelected;
 
         [ObservableProperty]
         private int productRating;
@@ -99,6 +108,15 @@ namespace ClosetCycle.ViewModels.Seller
             {
                 var loggedInUser = await _UserRepository.GetLoggedInUserAsync();
 
+                var selectedPaymentOptions = new List<string>();
+
+                if (IsCashOnDeliverySelected) selectedPaymentOptions.Add("Cash on Delivery");
+                if (IsCreditCardSelected) selectedPaymentOptions.Add("Credit Card");
+                if (IsDebitCardSelected) selectedPaymentOptions.Add("Debit Card");
+                if (IsOnlinePaymentSelected) selectedPaymentOptions.Add("Online Payment");
+
+                var paymentOptionsString = string.Join(", ", selectedPaymentOptions);
+
                 var newProduct = new Product
                 {
                     Name = Name,
@@ -114,7 +132,7 @@ namespace ClosetCycle.ViewModels.Seller
                     ImagePath = ImagePath,          
                     SellerId = loggedInUser.Id,
                     SellerName = loggedInUser.Name,
-                    PaymentOptions = PaymentOptions,
+                    PaymentOptions = paymentOptionsString,
                     ProductRating = ProductRating
                 };
 
@@ -133,12 +151,16 @@ namespace ClosetCycle.ViewModels.Seller
                     Description = string.Empty;
                     Category = string.Empty;
                     TargetAudience = string.Empty;
-                    PaymentOptions = string.Empty;
                     // Warranty = string.Empty;
                     ReturnPolicyYes = false;
                     ReturnPolicyNo = false;
                     ImagePath = string.Empty;
                     ProductRating = 0;
+
+                    IsCashOnDeliverySelected = false;
+                    IsCreditCardSelected = false;
+                    IsDebitCardSelected = false;
+                    IsOnlinePaymentSelected = false;
                 }
                 else
                 {

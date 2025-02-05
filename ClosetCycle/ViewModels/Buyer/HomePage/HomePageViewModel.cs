@@ -33,16 +33,15 @@ namespace ClosetCycle.ViewModels.Buyer.HomePage
         
         private readonly Dictionary<string, string> _categoryImages = new Dictionary<string, string>
         {
-            { "Activewear", "product1.svg" },
+            { "Others", "product1.svg" },
             { "Skirts", "skirts.jfif" },
-            { "Bags", "product1.svg" },
-            { "Accessories", "product1.svg" },
             { "Dresses", "dress.PNG" },
             { "Tops", "top.PNG" },
-            { "Jeans", "product1.svg" },
+            { "Jeans", "jeans.jfif" },
             { "Shorts", "shorts" },
-            { "Jackets", "product1.svg" },
-            { "Sweaters", "cardigan" }
+            { "Jackets", "jacket.png" },
+            { "Sweaters", "cardigan" },
+            { "Shoes", "shoes1.jfif" }
         };
 
         [ObservableProperty]
