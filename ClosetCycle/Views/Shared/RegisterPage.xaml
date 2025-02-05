@@ -2,8 +2,7 @@
 <ContentPage
     x:Class="ClosetCycle.Views.Shared.RegisterPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2021/maui/toolkit">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
     <ScrollView>
         <Grid
@@ -32,10 +31,7 @@
 
                     <Entry Placeholder="Username" Text="{Binding Username}" />
 
-                    <Entry
-                        Placeholder="Email"
-                        Text="{Binding Email}"
-                        TextColor="Black" />
+                    <Entry Placeholder="Email" Text="{Binding Email}" />
 
                     <Entry Placeholder="Phone" Text="{Binding Phone}" />
 
