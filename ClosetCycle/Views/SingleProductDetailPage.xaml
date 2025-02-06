@@ -22,11 +22,11 @@
                         Margin="280,15,0,0"
                         Command="{Binding MyFavourites.ToggleFavoriteCommand}"
                         CommandParameter="{Binding MyProducts.SelectedProduct}"
-                        HeightRequest="35"
+                        HeightRequest="40"
                         HorizontalOptions="Center"
-                        Source="{Binding MyProducts.SelectedProduct.FavoriteImagePath}"
+                        Source="wishes"
                         VerticalOptions="Start"
-                        WidthRequest="35"
+                        WidthRequest="45"
                         ZIndex="1" />
 
                 </Grid>

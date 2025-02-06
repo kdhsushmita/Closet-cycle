@@ -10,6 +10,7 @@ namespace ClosetCycle
         public AppShell()
         {
             InitializeComponent();
+            //Routing.RegisterRoute(nameof(FirstSplashScreen), typeof(FirstSplashScreen));
             Routing.RegisterRoute(nameof(LoginPage), typeof(LoginPage));
             Routing.RegisterRoute(nameof(RegisterPage), typeof(RegisterPage));
             Routing.RegisterRoute(nameof(OrderPlacedPage), typeof(OrderPlacedPage));

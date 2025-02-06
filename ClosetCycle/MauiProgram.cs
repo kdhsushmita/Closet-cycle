@@ -15,6 +15,7 @@ using ClosetCycle.Repository.Implementations.OrderImplementation;
 using ClosetCycle.Repository.Interfaces.OrderInterface;
 using ClosetCycle.Views;
 using ClosetCycle.ViewModels.Buyer;
+using ClosetCycle.ViewModels.Shared;
 
 namespace ClosetCycle
 {

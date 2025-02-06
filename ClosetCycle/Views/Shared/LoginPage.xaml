@@ -21,15 +21,15 @@
             HorizontalOptions="Center"
             Text="Welcome back, you have been missed" />
 
-        <Frame
-            Grid.Row="2"
-            Padding="15"
-            BackgroundColor="White">
+        <Frame Grid.Row="2" Padding="15">
 
             <VerticalStackLayout>
                 <Entry Placeholder="Username" Text="{Binding Username}" />
 
-                <Entry Placeholder="Password" Text="{Binding Password}" />
+                <Entry
+                    IsPassword="True"
+                    Placeholder="Password"
+                    Text="{Binding Password}" />
             </VerticalStackLayout>
         </Frame>
 
@@ -42,7 +42,7 @@
             Grid.Row="4"
             HorizontalOptions="Center"
             Spacing="2"
-            VerticalOptions="EndAndExpand">
+            VerticalOptions="End">
 
             <Label Text="Not a member?" />
             <Label FontAttributes="Bold" Text="Register now">
