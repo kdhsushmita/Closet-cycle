@@ -22,7 +22,7 @@
                         Margin="280,15,0,0"
                         Command="{Binding MyFavourites.ToggleFavoriteCommand}"
                         CommandParameter="{Binding MyProducts.SelectedProduct}"
-                        HeightRequest="45"
+                        HeightRequest="40"
                         HorizontalOptions="Center"
                         Source="wishes"
                         VerticalOptions="Start"

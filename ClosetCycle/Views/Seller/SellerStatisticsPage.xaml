@@ -30,7 +30,7 @@
                         Text="{Binding MyOrders.CurrentDate}"
                         TextColor="Black" />-->
                     <Label FontSize="Large" Text="{Binding MyUserDetails.Username}" />
-                    <Label FontSize="Subtitle" Text="Your style,their steal. Everyone wins." />
+                    <Label FontSize="Subtitle" Text="Your style, their steal. Everyone wins." />
                 </VerticalStackLayout>
 
                 <Grid

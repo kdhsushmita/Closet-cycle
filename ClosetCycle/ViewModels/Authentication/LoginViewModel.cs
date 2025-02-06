@@ -62,10 +62,14 @@ namespace ClosetCycle.ViewModels.Authentication
                 if (user.Role == "Buyer")
                 {
                     await Shell.Current.GoToAsync("//HomePage");
+                    Username = string.Empty;
+                    Password = string.Empty;
                 }
                 else if (user.Role == "Seller")
                 {
                     await Shell.Current.GoToAsync("//SellerStatisticsPage");
+                    Username = string.Empty;
+                    Password = string.Empty;
                 }
             }
             else

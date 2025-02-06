@@ -18,7 +18,7 @@
                 Aspect="AspectFill"
                 CornerRadius="60"
                 HeightRequest="120"
-                Source="profile.svg"
+                Source="profile1.jpg"
                 WidthRequest="120" />
 
             <Label
